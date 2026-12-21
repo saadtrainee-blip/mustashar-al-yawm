@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مستشار اليوم</title>
+<meta name="claude:search" content="لعبة قصصية تفاعلية بالعربية يتقمص فيها الطالب دور مستشار في مركز التوجيه المهني، فيحل ملفات زملائه في اختيار مواد الصف الحادي عشر وفق ضوابط اختيار المواد. تتضمن قياساً قبلياً وبعدياً، وبناء خطة شخصية مع فاحص للعواقب، ورمز نتيجة يرسله الطالب، ولوحة معلم تجمع الرموز وتحسب الأثر مع قياس تتبعي، ووضع صف جماعي بالفرق للعرض على السبورة، ورسالة جاهزة لولي الأمر. تصميم بنفسجي داكن مع شخصيات مرسومة ومكتب توجيه. لعبة محاكاة واتخاذ قرار تعليمية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe9f7,#16112a);--card:light-dark(#ffffff,#231b3e);--ink:light-dark(#1e1736,#f3effc);
+--mut:light-dark(#5b5376,#b9b0d6);--line:light-dark(#dcd2ee,#3b3163);--soft:light-dark(#e6dcf6,#342a5c);
+--plum:#3a2c63;--plum2:light-dark(#4c3a86,#6a57b0);--acc:#ff5a3c;--accd:light-dark(#d8401f,#ff7a5e);
+--ok:light-dark(#0b8a79,#3fd0b8);--okbg:light-dark(#e0f4ef,#12352f);--bad:light-dark(#c8203a,#ff6b80);--badbg:light-dark(#fde7ea,#3e1825);
+--hd:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;--bd:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--bd);overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 .7em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(16px,4vw);border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{font:800 19px var(--hd);display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;min-height:44px;padding:0}
+.brand svg{width:30px;height:30px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:center}
+.steps span{font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:#d6cdf0}
+.steps span.on{background:#fff;color:var(--plum);font-weight:700}
+.steps span.dn{color:#fff;background:rgba(255,255,255,.2)}
+.tb{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+claude-share,claude-comment{--claude-color:#fff;--claude-background:rgba(255,255,255,.14);--claude-radius:12px;--claude-height:40px}
+.pill{font:700 14px var(--hd);background:rgba(255,255,255,.14);padding:7px 12px;border-radius:99px;white-space:nowrap}
+.pill b{color:#ffd27a}
+.tbtn{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:12px;min-height:40px;padding:4px 12px;font-size:14px;font-weight:700}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+main{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px) max(16px,4vw) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 rgba(30,20,60,.04),0 10px 30px -18px rgba(30,20,60,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;border:0;border-radius:14px;min-height:50px;padding:10px 22px;font:700 17px var(--hd)}
+.btn:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.gh{background:transparent;color:inherit;border:2px solid currentColor;opacity:.92}
+.btn.sm{min-height:44px;font-size:15px;padding:8px 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.note{font-size:13.5px;color:var(--mut)}
+/* hero */
+.hero{background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(20px,4vw,48px) max(16px,5vw) clamp(28px,4vw,56px)}
+.hero .lead{font-size:clamp(16px,1.6vw,18.5px);color:#e9e3fb;max-width:36em}
+.hero .kick{font:500 15px var(--hd);color:#ffb7a6;margin-bottom:10px}
+.hero svg{width:100%;height:auto;display:block;border-radius:22px}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 16px;max-width:520px}
+.fm label{font-size:14px;color:#ddd5f5;display:grid;gap:4px}
+.fm input{background:#fff;color:#1e1736;border:0;border-radius:12px;min-height:48px;padding:8px 14px;font-size:16px}
+.hero .meta{font-size:14px;color:#cfc5ee;margin-top:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .hi{order:-1}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.how b{display:block;font:800 30px var(--hd);color:var(--acc);line-height:1}
+.how h3{margin:8px 0 4px}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+/* quiz */
+.qw{max-width:760px;margin:0 auto}
+.qbar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.qbar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.qn{font:500 14px var(--hd);color:var(--mut)}
+.opts{display:grid;gap:10px;margin:18px 0 8px}
+.opt{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:54px;padding:12px 16px;font-size:17px;font-weight:500}
+.opt:hover{border-color:var(--plum2)}
+.opt.on{border-color:var(--plum2);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt[disabled]{cursor:default}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.scale button{border:2px solid var(--line);background:var(--card);border-radius:14px;min-height:76px;padding:8px 4px;display:grid;place-items:center;gap:2px}
+.scale button b{font:800 24px var(--hd)}
+.scale button span{font-size:13px;color:var(--mut);line-height:1.3}
+.scale button.on{border-color:var(--plum2);background:var(--soft)}
+/* mentor */
+.mentor{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.mentor .ph svg{width:120px;height:120px}
+.bub{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;font-size:17px}
+.bub::before{content:"";position:absolute;top:34px;inset-inline-start:-10px;width:18px;height:18px;background:var(--card);border-inline-start:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+@media(max-width:560px){.mentor{grid-template-columns:1fr}.mentor .ph svg{width:84px;height:84px}.bub::before{display:none}}
+/* case */
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.per .hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.per .hd svg{width:88px;height:88px;flex:none}
+.tag{font:500 13.5px var(--hd);color:var(--mut);margin:0 0 6px}
+.dream{font-weight:700;color:var(--accd);margin:0}
+blockquote{margin:12px 0;padding:14px 16px;background:var(--soft);border-radius:16px;font-size:17px;font-weight:500}
+.time{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;border-radius:99px;padding:6px 14px 6px 10px;font:700 14px var(--hd);margin-bottom:10px}
+.time svg{width:20px;height:20px}
+.sit{font-size:16.5px}
+.need{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.need span{background:var(--okbg);color:var(--ok);border-radius:99px;padding:3px 12px;font-weight:700;font-size:14.5px}
+.need.lv span{background:light-dark(#fff0e8,#3d2318);color:var(--accd)}
+.g1{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.g1 span{font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:3px 10px;color:var(--mut)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sec h3{margin:0}
+.cnt{font:800 15px var(--hd);padding:3px 12px;border-radius:99px;background:var(--soft)}
+.cnt.full{background:var(--plum2);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:6px 14px;font-size:15.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip.sci{border-color:light-dark(#9fd9cf,#2a6b61)}
+.chip.sci::after{content:"علوم";font-size:11.5px;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:99px;padding:0 7px}
+.chip.on{background:var(--plum2);border-color:var(--plum2);color:#fff}
+.chip.on::after{background:rgba(255,255,255,.2);color:#fff}
+.chip[disabled]{cursor:default;opacity:.8}
+.meter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.meter div{background:var(--soft);border-radius:14px;padding:10px 14px}
+.meter b{font:800 22px var(--hd);display:block}
+.meter .y{color:var(--ok)}.meter .n{color:var(--bad)}
+.warn{color:var(--bad);font-weight:700;font-size:14.5px;min-height:1.4em;margin:0 0 8px}
+.fb{margin-top:18px;border-radius:20px;padding:clamp(16px,2.4vw,24px);border:2px solid var(--ok);background:var(--okbg);animation:pop .35s ease}
+.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.fb.mid{border-color:light-dark(#e8a33a,#c98a2a);background:light-dark(#fff5e3,#3a2a12)}
+.fb ul{margin:8px 0 12px;padding-inline-start:20px}
+.fb li{margin-bottom:6px}
+.fb li.g::marker{color:var(--ok)}.fb li.x::marker{color:var(--bad)}
+.stars{font-size:26px;letter-spacing:3px;color:#f0a81c;margin:0 0 4px}
+.stars i{font-style:normal;color:var(--line)}
+.fut{background:var(--card);border-radius:14px;padding:12px 16px;font-weight:500}
+.rref{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.rref button{border:1.5px solid currentColor;background:transparent;border-radius:99px;min-height:36px;padding:2px 12px;font-size:14px;font-weight:700;color:var(--plum2)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+/* mine */
+.inp{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:8px 14px;font-size:16px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--plum2)}
+.futl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.futl li{border-radius:14px;padding:10px 14px;background:var(--soft);font-size:15.5px;border-inline-start:5px solid var(--plum2)}
+.futl li.e{border-color:var(--bad);background:var(--badbg);font-weight:700}
+.futl li.w{border-color:#e8a33a}
+.futl li small{display:block;font-size:13px;color:var(--mut);font-weight:700}
+/* result */
+.rhead{background:var(--plum);color:#fff;border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center}
+.rhead svg{width:130px;height:auto}
+@media(max-width:560px){.rhead{grid-template-columns:1fr}.rhead svg{width:96px}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kp b{font:800 clamp(24px,3.4vw,34px) var(--hd);display:block;line-height:1.15}
+.kp b em{font-style:normal;color:var(--ok)}
+.kp span{font-size:14px;color:var(--mut)}
+.cmp{display:grid;gap:6px;margin-top:8px}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cmp div.h{font-weight:700;color:var(--mut);font-size:13.5px;border:0;padding:0}
+.cmp .y,.cmp .n{text-align:center;font-weight:800;border-radius:8px;padding:2px 0}
+.cmp .y{color:var(--ok);background:var(--okbg)}.cmp .n{color:var(--bad);background:var(--badbg)}
+.form{border:2px solid var(--plum2);border-radius:20px;overflow:hidden;background:var(--card)}
+.form .fh{background:var(--plum2);color:#fff;padding:12px 18px;font:700 17px var(--hd)}
+.form .fb2{padding:14px 18px;display:grid;gap:6px;font-size:15.5px}
+.form .fl{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line);padding:5px 0}
+.form .fl b{font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.ql{margin:6px 0 0;padding-inline-start:20px}
+.ql li{margin-bottom:8px}
+.code{width:100%;min-height:96px;border:2px dashed var(--plum2);border-radius:14px;padding:12px;background:var(--soft);font:15px/1.5 var(--bd);direction:ltr;text-align:left;resize:vertical}
+/* teacher */
+.tw textarea{direction:ltr;text-align:left;width:100%;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font:14.5px/1.5 var(--bd);resize:vertical}
+.demo{background:light-dark(#fff5e3,#3a2a12);border:1.5px solid #e8a33a;border-radius:12px;padding:8px 14px;font-weight:700;font-size:14.5px;margin:12px 0 0}
+.bars{display:grid;gap:14px;margin-top:10px}
+.bar .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500;margin-bottom:4px}
+.bar .t{height:22px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:4px;position:relative}
+.bar .t i{display:block;height:100%;border-radius:8px}
+.bar .t span{position:absolute;inset-inline-start:8px;top:0;font-size:12.5px;font-weight:700;line-height:22px;color:var(--ink)}
+.bar .t.a i{background:light-dark(#b9acd9,#5a4c8a)}
+.bar .t.b i{background:var(--acc)}
+.bar .t.b span{color:#fff}
+.dmd{display:grid;gap:8px;margin-top:10px}
+.dmd div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14.5px}
+.dmd i{display:block;height:16px;border-radius:6px;background:var(--plum2)}
+.dmd i.s{background:var(--ok)}
+.dmd b{text-align:end}
+.ev{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:16.5px;line-height:1.8}
+.empty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.empty div{border:2px dashed var(--line);border-radius:18px;padding:16px}
+.empty b{font:800 26px var(--hd);color:var(--acc);display:block}
+@media(max-width:700px){.empty{grid-template-columns:1fr}}
+/* rule book */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(15,10,30,.55);display:flex;justify-content:flex-start}
+.book{background:var(--bg);width:min(560px,100%);height:100%;overflow:auto;padding:18px max(16px,3vw) 40px;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.book .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--bg);padding:14px 0 10px;margin-top:-18px}
+.rl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.rl li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px}
+.rl li.f{border:2px solid var(--acc)}
+.rl li h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rl li h3 span{font-size:12.5px;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--mut);white-space:nowrap;align-self:start}
+.rl li h3 span.s{background:var(--okbg);color:var(--ok)}
+.gsel{display:flex;gap:8px;align-items:center;margin:0 0 16px;flex-wrap:wrap}
+.gsel span{font-size:14px;color:#ddd5f5}
+.gsel button{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;min-height:44px;padding:4px 20px;font-weight:700}
+.gsel button.on{background:#fff;color:var(--plum);border-color:#fff}
+.sub2{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.lnk{background:transparent;border:0;color:#ffd0c4;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;font-size:15px;font-weight:500}
+.cmp.one div{grid-template-columns:minmax(0,1fr) 64px}
+.msg{width:100%;min-height:220px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--soft);font:15.5px/1.7 var(--bd);resize:vertical}
+details.tool{margin-top:16px}
+details.tool summary{cursor:pointer;font:700 17px var(--hd);min-height:44px;display:flex;align-items:center}
+.tw textarea.msg{direction:rtl;text-align:right;min-height:260px}
+.bar .t.c i{background:var(--ok)}
+.bar .t.c span{color:#fff}
+.proj{font-size:18.5px}
+.proj blockquote{font-size:22px}
+.proj .opt{font-size:19px;min-height:60px;display:flex;align-items:center}
+.lt{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--plum2);color:#fff;font:800 18px var(--hd);margin-inline-end:12px}
+.teams{display:grid;gap:10px;margin-top:14px}
+.team{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px}
+.team .nm{font:700 17px var(--hd)}
+.team .nm b{color:var(--accd);margin-inline-start:10px}
+.team .ch{display:flex;gap:6px}
+.team .ch button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:800 18px var(--hd)}
+.team .ch button.on{background:var(--plum2);color:#fff;border-color:var(--plum2)}
+.team .ch button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.team .ch button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.tin{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.board{display:grid;gap:14px}
+.board div{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr) 2.5em;gap:12px;align-items:center;font:700 18px var(--hd)}
+.board i{display:block;height:28px;border-radius:9px;background:var(--plum2)}
+.board div:first-child i{background:var(--acc)}
+.board b{text-align:end}
+.vids{background:#2a1f4d;color:#fff;padding:clamp(18px,3vw,32px) max(16px,5vw) clamp(20px,3vw,34px)}
+.vids[hidden]{display:none}
+.vids .vh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:14px}
+.vids .vh .kick{font:500 15px var(--hd);color:#ffb7a6;margin:0 0 4px}
+.vids h2{font:800 clamp(22px,2.6vw,30px) var(--hd);margin:0}
+.vids .vh .mt{margin:0;color:#cfc5ee;font-size:15px}
+.vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:start}
+.vc{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:10px}
+.vc video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000}
+.vc figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 6px 2px}
+.vc figcaption b{font:700 17px var(--hd)}
+.vc figcaption span{font-size:14px;color:#cfc5ee}
+.aitag{font:500 12.5px var(--hd);background:rgba(127,224,168,.16);color:#bff0d3;border-radius:99px;padding:3px 10px}
+.vc details{padding:2px 6px 4px;font-size:15px;color:#e9e3fb}
+.vc summary{cursor:pointer;color:#ffb7a6;font:500 14px var(--hd);min-height:36px;display:flex;align-items:center}
+.vc details p{margin:4px 0 6px;line-height:1.8}
+@media(max-width:820px){.vg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div id="top" style="display:contents"></div><claude-share></claude-share><claude-comment></claude-comment></header>
+<section id="vids" class="vids" aria-labelledby="vids-h" hidden><div class="vh"><div><p class="kick">قبل أن تبدؤوا</p><h2 id="vids-h">دقيقتان تختصران الطريق</h2></div><p class="mt">شاهدوا المقطعين، ثم ابدؤوا المهمة بالأسفل.</p></div>
+<div class="vg">
+<figure class="vc" id="v-intro"><video controls playsinline preload="metadata" poster="media/intro-poster.jpg" src="media/intro.mp4" aria-label="الفيديو التعريفي بمبادرة مستشار اليوم"></video><figcaption><b>الفيديو التعريفي</b><span>دقيقة واحدة · ما «مستشار اليوم»؟</span></figcaption></figure>
+<figure class="vc" id="v-rules"><video controls playsinline preload="metadata" poster="media/counselor-poster.jpg" src="media/counselor-rules.mp4" aria-label="أخصائية التوجيه المهني تشرح ضوابط اختيار المواد"></video><figcaption><b>الأخصائية تشرح الضوابط</b><span>دقيقة ونصف · 11 ضابطاً في 4 أفكار</span><span class="aitag">صوت مولَّد بالذكاء الاصطناعي</span></figcaption><details><summary>نص المقطع</summary><p>أهلاً بكم، أنا أخصائية التوجيه المهني. بعد أيام ستملؤون استمارة اختيار مواد الصف الحادي عشر، وهذا القرار يرافقكم سنتين. لذلك أختصر لكم الضوابط الإحدى عشرة في أربع أفكار.</p><p><b>الفكرة الأولى، هيكل الخطة:</b> مواد إلزامية مع مستوى واحد للرياضيات، ثم ثلاث مواد بالضبط من المجموعة الثانية، بينها مادة علوم واحدة على الأقل.</p><p><b>الفكرة الثانية، ما يستمر معكم:</b> اللغة الثالثة إذا اخترتموها، ومادة العلوم إذا كانت الوحيدة في خطتكم.</p><p><b>الفكرة الثالثة، ما لا يُضاف في الثاني عشر:</b> لا مادة علوم جديدة، ولا تقنية معلومات لم تدرسوها، ومهارات اللغة الإنجليزية تحتاج دراستها من قبل، أو ثمانين بالمئة في اللغة الإنجليزية.</p><p><b>الفكرة الرابعة، ما يتغيّر بشروط:</b> الانتقال من الرياضيات المتقدمة إلى الأساسية متاح، والعكس يحتاج ثمانين بالمئة. ومن درس مادتين أو ثلاثاً من العلوم يغيّر مادة واحدة فقط. وتقنية المعلومات يمكن تغييرها، والمهارات الفردية تُستبدل بمادة من المجموعة الثانية، غير العلوم.</p><p>نصيحتي: اختاروا اليوم بعين الغد. ابدؤوا بحلمكم الجامعي، وناقشوا خطتكم مع أولياء أموركم قبل التوقيع. والآن، كونوا أنتم مستشار اليوم.</p></details></figure>
+</div></section>
+<div id="app"><main><p>جارٍ تحميل اللعبة…</p></main></div>
+<div id="ovl"></div>
+<script>
+{
+const SUB=[null,
+{n:'مهارات الإنجليزية',f:'مهارات اللغة الإنجليزية'},
+{n:'الألمانية',f:'اللغة الألمانية (للمدارس المطبقة)',lang:1},
+{n:'الفرنسية',f:'اللغة الفرنسية (للمدارس المطبقة)',lang:1},
+{n:'الصينية',f:'اللغة الصينية (للمدارس المطبقة)',lang:1},
+{n:'الأحياء',f:'الأحياء',sci:1},
+{n:'الفيزياء',f:'الفيزياء',sci:1},
+{n:'الكيمياء',f:'الكيمياء',sci:1},
+{n:'العلوم البيئية',f:'العلوم البيئية',sci:1},
+{n:'تقنية المعلومات',f:'تقنية المعلومات'},
+{n:'الجغرافيا الاقتصادية',f:'الجغرافيا الاقتصادية'},
+{n:'التاريخ',f:'التاريخ (الحضارة الإسلامية)'},
+{n:'الفنون التشكيلية',f:'الفنون التشكيلية',sk:1},
+{n:'المهارات الموسيقية',f:'المهارات الموسيقية',sk:1},
+{n:'الرياضة المدرسية',f:'الرياضة المدرسية',sk:1}];
+const G1=[['التربية الإسلامية',4],['اللغة العربية',6],['اللغة الإنجليزية',6],['الدراسات الاجتماعية',2],['خدمة التوجيه المهني',1]];
+
+const RULES={
+S:['هيكل الخطة','مواد المجموعة الأولى إلزامية (25 حصة) مع اختيار مستوى واحد فقط للرياضيات: الأساسية أو المتقدمة، ثم اختيار 3 مواد بالضبط من المجموعة الثانية (15 حصة).'],
+1:['اللغة الثالثة تستمر','يلتزم الطالب بدراسة مادة اللغة الألمانية أو مادة اللغة الفرنسية أو مادة اللغة الصينية في الصف الثاني عشر عند اختيارها في الصف الحادي عشر.'],
+2:['مهارات الإنجليزية في الثاني عشر','لا يمكن للطالب دراسة مادة مهارات اللغة الإنجليزية في الصف الثاني عشر إلا إذا تمت دراستها في الصف الحادي عشر أو حصل على درجة (80%) فأعلى في مادة اللغة الإنجليزية في الصف الحادي عشر.'],
+3:['من الأساسية إلى المتقدمة','يحق للطالب التغيير من مادة الرياضيات الأساسية إلى مادة الرياضيات المتقدمة في الصف الثاني عشر في حالة حصوله على درجة (80%) فأعلى في الرياضيات الأساسية في الصف الحادي عشر.'],
+4:['من المتقدمة إلى الأساسية','يحق للطالب التغيير من مادة الرياضيات المتقدمة إلى الرياضيات الأساسية في الصف الثاني عشر.'],
+5:['مادة علوم واحدة على الأقل','يلتزم الطالب في الصف الحادي عشر بدراسة إحدى مواد العلوم، ويمكنه اختيار أكثر من مادة وذلك حسب رغبته وميوله.'],
+6:['مادة العلوم الوحيدة تستمر','يلتزم الطالب الذي اختار دراسة مادة واحدة فقط من مواد العلوم في الصف الحادي عشر (الأحياء/ الفيزياء/ الكيمياء/ العلوم البيئية) بدراستها في الصف الثاني عشر.'],
+7:['تغيير مادة علوم واحدة فقط','يحق للطالب الذي اختار دراسة مادتين أو ثلاثاً من مواد العلوم (الأحياء/ الفيزياء/ الكيمياء/ العلوم البيئية) في الصف الحادي عشر تغيير مادة واحدة فقط من مواد العلوم في الصف الثاني عشر.'],
+8:['لا علوم جديدة في الثاني عشر','لا يمكن للطالب اختيار أي مادة من مواد العلوم في الصف الثاني عشر في حال لم تتم دراستها في الصف الحادي عشر.'],
+9:['استبدال مادة المهارات الفردية','يمكن للطالب في الصف الثاني عشر تغيير مادة المهارات الفردية بمادة أخرى من مواد المجموعة الثانية، ما عدا مواد العلوم (الأحياء/ الفيزياء/ الكيمياء/ العلوم البيئية).'],
+10:['تغيير تقنية المعلومات','يحق للطالب تغيير مادة تقنية المعلومات في الصف الثاني عشر إذا اختار دراستها في الصف الحادي عشر.'],
+11:['لا تقنية معلومات جديدة','لا يحق للطالب دراسة مادة تقنية المعلومات في الصف الثاني عشر إلا إذا تم دراستها في الصف الحادي عشر.']};
+const RK=['S','1','2','3','4','5','6','7','8','9','10','11'];
+
+const Q=[
+{q:'كم مادة تختار من مواد المجموعة الثانية؟',o:['مادتان','3 مواد بالضبط','4 مواد','حسب رغبتي بلا حدّ'],a:1,l:'عدد المواد الاختيارية'},
+{q:'هل يمكن أن تكون موادك الاختيارية الثلاث كلها من خارج مواد العلوم؟',o:['نعم، إذا كانت ميولي أدبية','لا، لا بد من مادة علوم واحدة على الأقل','نعم، بموافقة ولي الأمر'],a:1,l:'مادة علوم إلزامية'},
+{q:'درست الرياضيات الأساسية في الحادي عشر وحصلت على 75%. هل يمكنك الانتقال إلى المتقدمة في الثاني عشر؟',o:['نعم','لا','نعم، بعد اختبار تحديد مستوى'],a:1,l:'من الأساسية إلى المتقدمة'},
+{q:'درست الرياضيات المتقدمة ووجدتها صعبة. هل يحق لك الانتقال إلى الأساسية في الثاني عشر؟',o:['نعم','لا','فقط إذا كانت درجتي أقل من 50%'],a:0,l:'من المتقدمة إلى الأساسية'},
+{q:'مادة العلوم الوحيدة التي درستها في الحادي عشر هي الكيمياء. هل يمكنك استبدالها بالأحياء في الثاني عشر؟',o:['نعم','لا','نعم، إذا كانت درجتي في الكيمياء 80% فأعلى'],a:1,l:'استمرار مادة العلوم الوحيدة'},
+{q:'اخترت اللغة الألمانية في الحادي عشر. هل يمكنك تركها في الثاني عشر؟',o:['نعم، بشرط اختيار مادة بديلة','لا، أستمر في دراستها','نعم، في أي وقت'],a:1,l:'استمرار اللغة الثالثة'},
+{q:'لم تدرس تقنية المعلومات في الحادي عشر. هل يمكنك اختيارها في الثاني عشر؟',o:['نعم','لا','نعم، إذا حصلت على 80% في الرياضيات'],a:1,l:'تقنية المعلومات في الثاني عشر'},
+{q:'لم تدرس مهارات اللغة الإنجليزية، لكنك حصلت على 85% في اللغة الإنجليزية بالحادي عشر. هل يمكنك دراسة مهاراتها في الثاني عشر؟',o:['نعم','لا','نعم، بعد اختبار قبول من المدرسة'],a:0,l:'مهارات الإنجليزية في الثاني عشر'}];
+const CONF=()=>[G('تائه','تائهة')+' تماماً',G('متردد','مترددة')+' كثيراً','بين بين',G('واثق','واثقة')+' نوعاً ما',G('واثق','واثقة')+' جداً'];
+
+const CASES=[
+{t:'b',nm:'يوسف',g:'b',c:'#2f6fb5',sk:'#c68b5e',dream:'الحلم: الهندسة',
+ q:'منذ صغري أفكّك الألعاب وأعيد تركيبها. أريد أن أصبح مهندساً.',need:['الرياضيات المتقدمة','الفيزياء'],
+ ev(p,sci){const A=p.m==='A',P=p.s.includes(6);return{st:1+A+P,rules:['S','5','3','8'],m:[
+  [A,A?'الرياضيات المتقدمة: شرط برنامجه، في مكانه الصحيح.':'اخترت له الأساسية، وبرنامجه يشترط المتقدمة. ولن ينتقل إليها في الثاني عشر إلا بدرجة 80% فأعلى (الضابط 3).'],
+  [P,P?'الفيزياء موجودة، وستبقى معه حتى الثاني عشر.':'الفيزياء غائبة، ولن يستطيع إضافتها في الثاني عشر لأنه لم يدرسها في الحادي عشر (الضابط 8).']],
+  fut:A&&P?'بعد سنتين: يوسف يقدّم على برنامج الهندسة وملفه مكتمل الشروط.':'بعد سنتين: يوسف يفتح دليل القبول فيكتشف أن الباب أُغلق بقرار اتُّخذ في الصف العاشر. لهذا نحن هنا اليوم.'}}},
+{t:'b',nm:'ريم',g:'g',c:'#c2456b',sk:'#d9a27a',dream:'الحلم: التصميم أو الآثار',
+ q:'أحب الرسم والتاريخ والخرائط… ولا أريد أي مادة علوم!',love:[12,11,10],
+ ev(p,sci){const lv=p.s.filter(x=>[12,11,10].includes(x)).length;return{st:1+(lv>=2)+(sci===1),rules:['S','5','6'],m:[
+  [1,'الخطة فيها مادة علوم، فتحقق شرط الضابط 5 رغم ميولها الأدبية.'],
+  [lv>=2,lv>=2?`حافظت على ميولها: ${lv} من موادها المفضلة في الخطة.`:'خطتها ابتعدت عن ميولها؛ كان بالإمكان الإبقاء على مادتين مما تحب.'],
+  [sci===1,sci===1?'مادة علوم واحدة تكفي ريم، وستستمر معها في الثاني عشر (الضابط 6)، لذا اختيارها بعناية مهم؛ العلوم البيئية مثلاً قريبة من الجغرافيا.':'أضفت لها أكثر من مادة علوم، والشرط مادة واحدة فقط… وهي لا تحبها.']],
+  fut:'بعد سنتين: ريم تدرس ما تحب، ومادة العلوم التي اختارتها خدمت ميولها بدل أن تعاكسها.'}}},
+{t:'b',nm:'فاطمة',g:'g',c:'#2b8f83',sk:'#b97c57',dream:'الحلم: لم تحسم بعد، مجال صحي أو إدارة الأعمال',
+ q:'درجاتي جيدة في الرياضيات والعلوم، لكني محتارة. لا أريد أن أغلق باباً قد أحتاجه.',
+ ev(p,sci){const A=p.m==='A';return{st:1+A+(sci>=2),rules:['S','3','4','6','7'],m:[
+  [A,A?'المتقدمة تُبقي البابين مفتوحين: يمكنها الرجوع إلى الأساسية في الثاني عشر (الضابط 4)، أما العكس فمشروط بـ80% (الضابط 3). بشرط أن تكون قادرة عليها، وهنا يفيد رأي معلمة الرياضيات.':'الأساسية خيار مشروع، لكنها تضيّق الطريق: الانتقال إلى المتقدمة لاحقاً يحتاج 80% (الضابط 3). مع التردد، المتقدمة أكثر مرونة لمن يقدر عليها.'],
+  [sci>=2,sci>=2?'مادتا علوم تمنحانها مرونة: يحق لها تغيير مادة علوم واحدة في الثاني عشر (الضابط 7).':'مادة علوم واحدة تعني أنها ستستمر فيها إلزاماً (الضابط 6) ولن تضيف غيرها (الضابط 8)، وهذا قيد ثقيل على طالبة لم تحسم تخصصها.']],
+  fut:'القاعدة الذهبية للمتردد: اختر ما يُبقي أكثر من باب مفتوحاً، ثم ضيّق الخيارات حين تتضح الرؤية.'}}},
+{t:'v',nm:'أحمد',g:'b',c:'#7a4fb5',sk:'#c68b5e',sit:'في الحادي عشر: درس الرياضيات الأساسية وحصل على 74%.',
+ ask:'أريد الانتقال إلى الرياضيات المتقدمة في الثاني عشر، فالهندسة تتطلبها.',o:['مسموح','غير مسموح','مسموح بموافقة ولي الأمر'],a:1,
+ why:'الانتقال من الأساسية إلى المتقدمة مشروط بدرجة 80% فأعلى في الأساسية بالحادي عشر، و74% لا تكفي. ما كان سيحميه: المتقدمة من البداية، أو خطة واضحة لتجاوز 80%.',rules:['3']},
+{t:'v',nm:'شيخة',g:'g',c:'#d1782c',sk:'#d9a27a',sit:'في الحادي عشر: درست الرياضيات المتقدمة، ووجدتها أصعب مما توقعت.',
+ ask:'هل يمكنني الانتقال إلى الرياضيات الأساسية في الثاني عشر؟',o:['مسموح','غير مسموح','مسموح فقط إذا كانت درجتها أقل من 50%'],a:0,
+ why:'الانتقال من المتقدمة إلى الأساسية حق للطالب في الثاني عشر دون شرط درجة. لاحظ الفرق: الطريق مفتوح نزولاً، ومشروط صعوداً.',rules:['4']},
+{t:'v',nm:'مازن',g:'b',c:'#b5432f',sk:'#b97c57',sit:'في الحادي عشر: درس اللغة الفرنسية (مدرسته من المدارس المطبقة)، ولم يدرس تقنية المعلومات.',
+ ask:'أريد ترك الفرنسية في الثاني عشر وأخذ تقنية المعلومات بدلاً منها.',o:['مسموح','غير مسموح: يلتزم بالفرنسية، والتقنية لم يدرسها أصلاً','مسموح إذا كانت درجته في الفرنسية منخفضة'],a:1,
+ why:'خطآن في طلب واحد: اللغة الفرنسية تستمر إلزاماً في الثاني عشر متى اختيرت في الحادي عشر، وتقنية المعلومات لا تُدرس في الثاني عشر إلا لمن درسها في الحادي عشر.',rules:['1','11']},
+{t:'v',nm:'هاجر',g:'g',c:'#5b6fd6',sk:'#c68b5e',sit:'في الحادي عشر: كانت الكيمياء مادة العلوم الوحيدة لديها، مع تقنية المعلومات والجغرافيا الاقتصادية.',
+ ask:'اكتشفت أني أحب الأحياء. أريد استبدال الكيمياء بالأحياء في الثاني عشر.',o:['مسموح','غير مسموح','مسموح إذا كانت درجتها في الكيمياء 80% فأعلى'],a:1,
+ why:'من اختار مادة علوم واحدة يلتزم بها في الثاني عشر، ولا تُختار في الثاني عشر مادة علوم لم تُدرس في الحادي عشر. مكان ميلها للأحياء كان قرار الصف العاشر.',rules:['6','8']},
+{t:'v',nm:'نورة',g:'g',c:'#8a3fa0',sk:'#d9a27a',sit:'في الحادي عشر: درست الأحياء والكيمياء والفيزياء.',
+ ask:'أريد في الثاني عشر ترك الفيزياء والكيمياء معاً، وأخذ التاريخ والجغرافيا الاقتصادية.',o:['مسموح: تغيّر المادتين','مسموح بتغيير مادة واحدة فقط من العلوم','غير مسموح بأي تغيير'],a:1,
+ why:'من درس مادتين أو ثلاثاً من العلوم يحق له تغيير مادة علوم واحدة فقط في الثاني عشر. تعدد العلوم في الحادي عشر يمنح مرونة، لكنها محدودة.',rules:['7']},
+{t:'v',nm:'سعيد',g:'b',c:'#2a8a5f',sk:'#b97c57',sit:'في الحادي عشر: لم يدرس مهارات اللغة الإنجليزية، وحصل على 86% في اللغة الإنجليزية.',
+ ask:'هل يمكنني دراسة مهارات اللغة الإنجليزية في الثاني عشر؟',o:['مسموح','غير مسموح: لم يدرسها في الحادي عشر','مسموح بعد اختبار قبول'],a:0,
+ why:'مهارات الإنجليزية في الثاني عشر متاحة لمن درسها في الحادي عشر أو حصل على 80% فأعلى في اللغة الإنجليزية. سعيد تجاوز 80%، فالباب مفتوح.',rules:['2']},
+{t:'v',nm:'عبدالله',g:'b',c:'#c0902a',sk:'#c68b5e',sit:'في الحادي عشر: درس تقنية المعلومات مع الفيزياء والكيمياء.',
+ ask:'أريد في الثاني عشر استبدال تقنية المعلومات بالجغرافيا الاقتصادية.',o:['مسموح','غير مسموح: تقنية المعلومات تستمر إلزاماً','مسموح فقط بمادة علوم'],a:0,
+ why:'تقنية المعلومات ليست كاللغة الثالثة: يحق لمن درسها في الحادي عشر تغييرها في الثاني عشر. أما من لم يدرسها فلا يبدأ بها في الثاني عشر.',rules:['10','11']},
+{t:'v',nm:'ليلى',g:'g',c:'#d04f8a',sk:'#b97c57',sit:'في الحادي عشر: درست الرياضة المدرسية (مادة مهارات فردية) مع الأحياء والتاريخ.',
+ ask:'أريد في الثاني عشر استبدال الرياضة المدرسية بالفيزياء.',o:['مسموح','غير مسموح بالفيزياء، لكن يمكنها اختيار مادة أخرى من المجموعة الثانية غير العلوم','غير مسموح بأي تغيير'],a:1,
+ why:'مادة المهارات الفردية يمكن تغييرها في الثاني عشر بمادة أخرى من المجموعة الثانية، ما عدا مواد العلوم؛ فلا تبدأ مادة علوم جديدة في الثاني عشر.',rules:['9','8']}];
+const NC=CASES.length;
+
+const blank=()=>({v:1,scr:'home',gen:'m',name:'',cls:'',qa:{pre:[],post:[],fu:[]},qi:0,conf:{pre:0,post:0,fu:0},refl:'',ci:0,res:[],pick:{m:'',s:[]},fb:null,tries:0,warn:'',mine:{m:'',s:[],spec:'',resd:false},seen:[],book:false,bf:'',tcodes:'',demo:false,
+ cm:{n:4,names:['فريق جبل شمس','فريق مسندم','فريق صلالة','فريق نزوى','فريق صور','فريق مسقط'],sc:[0,0,0,0,0,0],ci:0,pk:{},rev:false}});
+let S=blank();
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app'),top=$('#top'),ovl=$('#ovl');
+const sciN=s=>s.filter(x=>SUB[x].sci).length;
+const stars=()=>S.res.reduce((a,r)=>a+(r?r.st:0),0);
+const score=k=>Q.reduce((a,q,i)=>a+(S.qa[k][i]===q.a?1:0),0);
+const G=(m,f)=>S.gen==='f'?f:m;
+const level=n=>n>=28?G('مستشار خبير','مستشارة خبيرة'):n>=19?G('مستشار معتمد','مستشارة معتمدة'):G('مستشار متدرّب','مستشارة متدرّبة');
+const st3=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+const rb=r=>`<button data-a="rule" data-v="${r}">${r==='S'?'هيكل الخطة':'الضابط '+r}</button>`;
+
+function av(g,c,s){const e=`<circle cx="44" cy="51" r="2.3" fill="#2a1d14"/><circle cx="56" cy="51" r="2.3" fill="#2a1d14"/><path d="M45 58 Q50 62 55 58" stroke="#2a1d14" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ if(g==='b')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="var(--soft)"/><path d="M15 100 Q17 74 50 71 Q83 74 85 100Z" fill="#fbfbf7"/><path d="M15 100 Q17 74 50 71 Q83 74 85 100" fill="none" stroke="#d3cce4" stroke-width="2"/><path d="M50 73 V90" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="92" r="3.4" fill="${c}"/><rect x="44" y="61" width="12" height="12" rx="3" fill="${s}"/><circle cx="50" cy="50" r="17" fill="${s}"/><path d="M32 47 Q31 25 50 25 Q69 25 68 47 Q50 40 32 47Z" fill="#fbfbf7"/><path d="M33 45 Q50 38 67 45" stroke="${c}" stroke-width="3" fill="none"/><path d="M39 33 H61 M36 39 H64" stroke="${c}" stroke-width="2.2" stroke-dasharray="2.5 3"/>${e}</svg>`;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="var(--soft)"/><path d="M14 100 Q16 76 50 72 Q84 76 86 100Z" fill="${c}"/><path d="M29 53 Q28 23 50 23 Q72 23 71 53 Q71 72 50 78 Q29 72 29 53Z" fill="${c}"/><path d="M33 40 Q50 27 67 40" stroke="rgba(255,255,255,.3)" stroke-width="2.5" fill="none"/><ellipse cx="50" cy="53" rx="13" ry="15" fill="${s}"/>${e}</svg>`}
+const MENT=()=>S.gen==='f'?{n:'أ. عائشة',r:'أخصائية التوجيه المهني',a:av('g','#3a2c63','#c68b5e')}:{n:'أ. خالد',r:'أخصائي التوجيه المهني',a:av('b','#3a2c63','#c68b5e')};
+const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="27" rx="5" fill="#fff"/><rect x="12" y="1" width="8" height="5" rx="2" fill="#ff5a3c"/><circle cx="16" cy="14" r="5" fill="#3a2c63"/><path d="M9 25 Q16 18 23 25" stroke="#3a2c63" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const CLOCK=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 6 V12 L16 14" stroke="#ffd27a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+
+const HERO=`<svg viewBox="0 0 560 420" role="img" aria-label="مكتب مركز التوجيه المهني: نافذة تطل على الجبال، ورف ملفات، ومكتب عليه ملفات الطلبة وشارة مستشار">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e7a"/><stop offset="1" stop-color="#ffe0c2"/></linearGradient>
+<linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a48"/><stop offset="1" stop-color="#7a4d31"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d3c86"/><stop offset="1" stop-color="#43347a"/></linearGradient></defs>
+<rect width="560" height="420" fill="url(#wall)"/>
+<rect x="300" y="34" width="224" height="184" rx="12" fill="#2a1f4f"/>
+<rect x="311" y="45" width="202" height="162" rx="5" fill="url(#sky)"/>
+<circle cx="452" cy="104" r="24" fill="#fff4dc"/>
+<path d="M311 150 L346 118 L372 134 L410 96 L448 128 L480 108 L513 130 V207 H311Z" fill="#d9928f"/>
+<path d="M311 176 L338 152 L366 168 L404 138 L440 170 L470 150 L513 168 V207 H311Z" fill="#9b5a83"/>
+<path d="M311 196 L350 182 L392 192 L436 180 L480 192 L513 186 V207 H311Z" fill="#6c3f73"/>
+<rect x="408" y="45" width="6" height="162" fill="#2a1f4f"/><rect x="311" y="122" width="202" height="6" fill="#2a1f4f"/>
+<rect x="296" y="214" width="232" height="10" rx="4" fill="#2a1f4f"/>
+<g transform="translate(34 40)"><rect x="4" y="6" width="232" height="70" rx="12" fill="#1f1640" opacity=".35"/><rect width="232" height="70" rx="12" fill="#fff"/><rect y="58" width="232" height="12" fill="#ff5a3c"/><rect y="52" width="232" height="10" fill="#fff"/>
+<text x="116" y="38" text-anchor="middle" font-family="Alexandria,sans-serif" font-weight="800" font-size="21" fill="#3a2c63">مركز التوجيه المهني</text></g>
+<rect x="34" y="200" width="232" height="10" rx="3" fill="#2a1f4f"/>
+<g><rect x="44" y="134" width="22" height="66" rx="3" fill="#ff5a3c"/><rect x="68" y="142" width="18" height="58" rx="3" fill="#f2c14e"/><rect x="88" y="128" width="24" height="72" rx="3" fill="#7fd0c4"/><rect x="114" y="138" width="20" height="62" rx="3" fill="#fff"/><rect x="136" y="146" width="18" height="54" rx="3" fill="#c79be0"/>
+<rect x="160" y="150" width="56" height="10" rx="2" fill="#f2c14e" transform="rotate(-8 188 155)"/><rect x="222" y="132" width="22" height="68" rx="3" fill="#ff8a6b"/>
+<rect x="49" y="150" width="12" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="93" y="146" width="14" height="4" rx="2" fill="#2a1f4f" opacity=".4"/><rect x="226" y="150" width="14" height="4" rx="2" fill="#fff" opacity=".7"/></g>
+<path d="M0 300 H560 V420 H0Z" fill="#2f2454"/>
+<path d="M10 286 H550 L560 306 H0Z" fill="url(#dsk)"/><rect x="0" y="304" width="560" height="14" fill="#6a4229"/>
+<ellipse cx="190" cy="300" rx="120" ry="9" fill="#5e3a22" opacity=".55"/>
+<g transform="rotate(-4 190 270)"><rect x="92" y="258" width="196" height="34" rx="5" fill="#e2a93c"/><rect x="100" y="244" width="190" height="34" rx="5" fill="#7fd0c4"/><path d="M110 244 h44 l6 -10 h-44z" fill="#7fd0c4"/>
+<rect x="88" y="226" width="196" height="38" rx="5" fill="#f4c95d"/><path d="M96 226 h52 l7 -12 h-52z" fill="#f4c95d"/><rect x="88" y="252" width="196" height="12" fill="#e2b04a"/>
+<text x="180" y="252" text-anchor="middle" font-family="Alexandria,sans-serif" font-weight="700" font-size="18" fill="#5a3b12">ملفات الصف العاشر</text></g>
+<path d="M394 120 Q404 190 420 240" stroke="#ff5a3c" stroke-width="5" fill="none"/><path d="M470 120 Q462 190 446 240" stroke="#ff5a3c" stroke-width="5" fill="none"/>
+<g transform="rotate(5 433 272)"><rect x="384" y="236" width="98" height="64" rx="10" fill="#1f1640" opacity=".3" transform="translate(4 6)"/><rect x="384" y="234" width="98" height="64" rx="10" fill="#fff"/><rect x="420" y="228" width="26" height="12" rx="4" fill="#cfc6e6"/>
+<circle cx="458" cy="262" r="13" fill="#3a2c63"/><path d="M448 278 Q458 268 468 278" stroke="#3a2c63" stroke-width="4" fill="none"/>
+<text x="420" y="262" text-anchor="middle" font-family="Alexandria,sans-serif" font-weight="800" font-size="13" fill="#3a2c63">مستشار</text><text x="420" y="282" text-anchor="middle" font-family="Alexandria,sans-serif" font-weight="800" font-size="13" fill="#ff5a3c">اليوم</text></g>
+<g><rect x="318" y="254" width="34" height="38" rx="6" fill="#fff"/><path d="M352 262 q14 4 0 18" stroke="#fff" stroke-width="5" fill="none"/><rect x="318" y="254" width="34" height="8" fill="#ff5a3c"/></g>
+<g><path d="M512 288 L520 210" stroke="#2a1f4f" stroke-width="5"/><path d="M520 210 L476 186" stroke="#2a1f4f" stroke-width="5"/><path d="M462 176 L500 172 L486 204Z" fill="#f2c14e"/><ellipse cx="512" cy="290" rx="20" ry="5" fill="#2a1f4f"/></g>
+</svg>`;
+
+function save(){try{localStorage.setItem('m11',JSON.stringify(S))}catch(e){}}
+const GAME=['pre','brief','case','mine','post','result'];
+function stepIdx(){return {pre:0,brief:1,case:1,mine:2,post:3,result:4}[S.scr]}
+const PHN={pre:'القياس القبلي',post:'القياس البعدي',fu:'القياس التتبعي'};
+
+function rTop(){const si=stepIdx();const nm=['القياس القبلي','ملفات الزملاء','خطتك','القياس البعدي','النتيجة'];
+ const lab={teacher:'لوحة الأثر',cset:'وضع الصف الجماعي',cplay:'وضع الصف الجماعي',cend:'وضع الصف الجماعي',fu:'القياس التتبعي',fuend:'القياس التتبعي'}[S.scr];
+ top.innerHTML=`<button class="brand" data-a="home" aria-label="الصفحة الرئيسية">${LOGO}مستشار اليوم</button>
+ <div class="steps">${si===undefined?(lab?`<span class="on">${lab}</span>`:''):nm.map((n,i)=>`<span class="${i===si?'on':i<si?'dn':''}">${n}${i===1&&si===1?' '+Math.min(S.ci+1,NC)+'/'+NC:''}</span>`).join('')}</div>
+ <div class="tb">${si===undefined?'':`<span class="pill">النجوم <b>${stars()}</b></span>`}<button class="tbtn" data-a="book">دليل الضوابط</button></div>`}
+
+function vHome(){const prog=S.qa.pre.length>0;
+ return `<section class="hero"><div class="hx">
+ <p class="kick">لعبة قصصية لطلبة الصف العاشر · اختيار مواد الحادي عشر</p>
+ <h1>مستشار اليوم</h1>
+ <p class="lead">وصلت إلى مركز التوجيه المهني ${NC} ملفاً لزملاء محتارين في اختيار موادهم. ${G('مهمتك اليوم أن تقرأ كل ملف، وتطبّق الضوابط، وتنقذ قراراً سيعيش مع صاحبه سنتين… ثم تبني خطتك أنت.','مهمتك اليوم أن تقرئي كل ملف، وتطبّقي الضوابط، وتنقذي قراراً سيعيش مع صاحبه سنتين… ثم تبني خطتك أنتِ.')}</p>
+ <div class="fm"><label for="nm">الاسم (اختياري)<input id="nm" autocomplete="off" value="${esc(S.name)}"></label><label for="cl">الصف والشعبة<input id="cl" autocomplete="off" placeholder="مثال: 10/3" value="${esc(S.cls)}"></label></div>
+ <div class="gsel" role="group" aria-label="طالب أو طالبة"><span>أنا:</span>${[['m','طالب'],['f','طالبة']].map(([k,t])=>`<button data-a="gen" data-v="${k}" class="${S.gen===k?'on':''}" aria-pressed="${S.gen===k}">${t}</button>`).join('')}</div>
+ <div class="row"><button class="btn" data-a="start">${G('استلم شارتك وابدأ','استلمي شارتك وابدئي')}</button>${prog?`<button class="btn gh" data-a="resume">${G('أكمل','أكملي')} من حيث توقفت</button>`:''}</div>
+ <div class="sub2"><span class="small" style="color:#cfc5ee">للمعلّم:</span><button class="lnk" data-a="cset">وضع الصف الجماعي</button><button class="lnk" data-a="fu">القياس التتبعي</button><button class="lnk" data-a="teacher">لوحة الأثر</button></div>
+ <p class="meta">نحو 25 دقيقة · حصة واحدة · تعمل على الجوال والحاسوب دون تسجيل</p>
+ <p class="meta" style="margin-top:4px">بالشراكة مع أخصائية التوجيه المهني الأستاذة موزة سعيد صالح السنيدي · مدرسة البندر الجديد (1-12)</p>
+ </div><div class="hi">${HERO}</div></section>
+ <main><div class="how">
+ <div><b>1</b><h3>قياس قبلي سريع</h3><p class="mut small">8 أسئلة عن الضوابط وسؤال عن الثقة في القرار. لا علامات، فقط نقطة البداية.</p></div>
+ <div><b>2</b><h3>${NC} ملفاً ثم ملفك أنت</h3><p class="mut small">بناء خطط الزملاء، ثم السفر عبر «آلة الزمن» إلى الصف الثاني عشر لرؤية عواقب كل قرار.</p></div>
+ <div><b>3</b><h3>قياس بعدي ورمز نتيجة</h3><p class="mut small">مسودة الاستمارة، ورسالة جاهزة لولي الأمر، ورمز يُرسل للمعلّم ليقيس الأثر.</p></div>
+ </div></main>`}
+
+function vQuiz(){const ph=S.scr,post=ph==='post',qi=S.qi,tot=post?10:9;
+ const bar=`<div class="qbar"><i style="width:${Math.round(qi/tot*100)}%"></i></div>`;
+ const back=qi>0?`<button class="btn gh sm" data-a="qback">السابق</button>`:'';
+ if(qi<Q.length){const q=Q[qi],sel=S.qa[ph][qi];
+  const note={pre:'لا بأس بالخطأ هنا؛ هذا السؤال يقيس نقطة البداية فقط.',post:G('أجب بما تعلمته من الملفات.','أجيبي بما تعلمتِه من الملفات.'),fu:'هذا القياس يكشف ما بقي معك بعد مدة من اللعب.'}[ph];
+  return `<main><div class="qw card">${bar}<p class="qn">${PHN[ph]} · سؤال ${qi+1} من ${Q.length}</p><h2>${q.q}</h2>
+  <div class="opts">${q.o.map((o,j)=>`<button class="opt ${sel===j?'on':''}" data-a="ans" data-v="${j}">${o}</button>`).join('')}</div>
+  <p class="note">${note}</p><div class="row">${back}</div></div></main>`}
+ if(qi===Q.length){const v=S.conf[ph],C=CONF();
+  return `<main><div class="qw card">${bar}<p class="qn">${PHN[ph]} · سؤال أخير</p><h2>${G('إلى أي درجة تشعر أنك قادر على اختيار مواد الحادي عشر بثقة؟','إلى أي درجة تشعرين أنك قادرة على اختيار مواد الحادي عشر بثقة؟')}</h2>
+  <div class="scale">${C.map((c,j)=>`<button class="${v===j+1?'on':''}" data-a="conf" data-v="${j+1}"><b>${j+1}</b><span>${c}</span></button>`).join('')}</div><div class="row">${back}</div></div></main>`}
+ const rf=[['c','غيّرت جزءاً من خطتي'],['f','ثبّتت قراري وجعلته أوضح'],['n','لم تؤثر في قراري']];
+ return `<main><div class="qw card">${bar}<p class="qn">القياس البعدي · تأمل</p><h2>ماذا فعلت هذه اللعبة بقرارك؟</h2>
+ <div class="opts">${rf.map(([k,t])=>`<button class="opt ${S.refl===k?'on':''}" data-a="refl" data-v="${k}">${t}</button>`).join('')}</div><div class="row">${back}</div></div></main>`}
+
+function vBrief(){const m=MENT();return `<main><div class="mentor"><div class="ph">${m.a}</div><div>
+ <div class="bub"><p><b>${m.n}، ${m.r}:</b></p>
+ <p>أهلاً بك${S.name?' يا '+esc(S.name):''}. ${G('اليوم أنت مستشار المركز','اليوم أنتِ مستشارة المركز')}. على المكتب ${NC} ملفاً لطلبة ${G('يقفون حيث تقف أنت','يقفون حيث تقفين أنتِ')}: أمام استمارة خيارات الحادي عشر.</p>
+ <p>في الملفات الثلاثة الأولى ${G('ستبني','ستبنين')} خطة كاملة لصاحبها. بعدها نشغّل <b>آلة الزمن</b>: ننتقل سنة إلى الأمام، إلى الصف الثاني عشر، ونرى طلبات الطلبة هناك… ${G('وأنت تحكم','وأنتِ تحكمين')}: مسموح أم لا؟</p>
+ <p class="mut">نصيحة: «دليل الضوابط» في الأعلى متاح دائماً. ${G('المستشار الجيد لا يحفظ فقط، بل يرجع إلى المصدر.','المستشارة الجيدة لا تحفظ فقط، بل ترجع إلى المصدر.')}</p></div>
+ <div class="row" style="margin-top:16px"><button class="btn" data-a="go">${G('افتح الملف الأول','افتحي الملف الأول')}</button></div></div></div></main>`}
+
+function builder(p,locked){const n=p.s.length,sci=sciN(p.s);
+ return `<div class="sec"><h3>المجموعة الأولى · إلزامية</h3><span class="cnt">25 حصة</span></div>
+ <div class="g1">${G1.map(([a,b])=>`<span>${a} · ${b}</span>`).join('')}<span>الرياضيات · 6</span></div>
+ <div class="sec"><h3>مستوى الرياضيات</h3></div>
+ <div class="chips">${[['B','الأساسية'],['A','المتقدمة']].map(([k,t])=>`<button class="chip ${p.m===k?'on':''}" data-a="math" data-v="${k}" ${locked?'disabled':''} aria-pressed="${p.m===k}">الرياضيات ${t}</button>`).join('')}</div>
+ <div class="sec"><h3>المجموعة الثانية · ${G('اختر','اختاري')} 3 مواد</h3><span class="cnt ${n===3?'full':''}">${n} من 3</span></div>
+ <div class="chips">${SUB.slice(1).map((s,i)=>{const k=i+1,on=p.s.includes(k);return `<button class="chip ${s.sci?'sci':''} ${on?'on':''}" data-a="sub" data-v="${k}" ${locked?'disabled':''} aria-pressed="${on}">${s.n}</button>`}).join('')}</div>
+ <div class="meter"><div><span class="small mut">مجموع الحصص</span><b>${25+n*5} <span class="small mut">من 40</span></b></div><div><span class="small mut">مادة علوم</span><b class="${sci?'y':'n'}">${sci?sci+' في الخطة':'لا توجد'}</b></div></div>
+ <p class="warn" id="warn" role="status">${esc(S.warn)}</p>`}
+
+function vCase(){const c=CASES[S.ci],fb=S.fb,i=S.ci;
+ const head=`<div class="hd">${av(c.g,c.c,c.sk)}<div><p class="tag">ملف ${i+1} من ${NC} · ${c.t==='b'?'بناء خطة':'آلة الزمن'}</p><h2>${c.nm}</h2>${c.dream?`<p class="dream">${c.dream}</p>`:''}</div></div>`;
+ let left,right;
+ if(c.t==='b'){
+  left=`<article class="card per">${head}<blockquote>«${c.q}»</blockquote>
+  ${c.need?`<p class="small" style="margin:0"><b>شروط برنامجه في دليل القبول:</b></p><div class="need">${c.need.map(x=>`<span>${x}</span>`).join('')}</div><p class="note" style="margin-top:8px">الشروط في هذا الملف مثال تعليمي؛ الشروط الفعلية في دليل الطالب الصادر عن مركز القبول الموحد.</p>`:''}
+  ${c.love?`<p class="small" style="margin:0"><b>موادها المفضلة:</b></p><div class="need lv">${c.love.map(x=>`<span>${SUB[x].n}</span>`).join('')}</div>`:''}
+  ${!c.need&&!c.love?'<p class="mut">المهمة: خطة تحترم الضوابط وتُبقي أمامها أكثر من طريق.</p>':''}</article>`;
+  right=`<article class="card"><h3>الخطة المقترحة لـ${c.nm}</h3>${builder(S.pick,fb&&fb.fin)}
+  ${fb&&fb.fin?'':`<button class="btn" data-a="submit">${G('اعتمد الخطة','اعتمدي الخطة')}</button>`}</article>`;
+ }else{
+  const ans=fb?fb.pick:-1;
+  left=`<article class="card per">${head}<span class="time">${CLOCK}بعد سنة · الصف الثاني عشر</span><p class="sit">${c.sit}</p><blockquote>«${c.ask}»</blockquote></article>`;
+  right=`<article class="card"><h3>${G('قرارك كمستشار','قرارك كمستشارة')}</h3><div class="opts">${c.o.map((o,j)=>`<button class="opt ${fb?(j===c.a?'ok':j===ans?'no':''):''}" data-a="verd" data-v="${j}" ${fb?'disabled':''}>${o}</button>`).join('')}</div>
+  ${fb?'':`<p class="note">${G('قرار واحد فقط. افتح دليل الضوابط قبل أن تحكم إن احتجت.','قرار واحد فقط. افتحي دليل الضوابط قبل أن تحكمي إن احتجتِ.')}</p>`}</article>`}
+ return `<main><div class="two">${left}${right}</div>${fb?vFb(fb,c):''}</main>`}
+
+function vFb(fb,c){
+ if(!fb.fin)return `<section class="fb bad" id="fb"><h3>النظام رفض اعتماد الخطة</h3><ul>${fb.errs.map(e=>`<li class="x">${e[1]}</li>`).join('')}</ul><div class="rref">${[...new Set(fb.errs.map(e=>e[0]))].map(rb).join('')}</div><p class="mut small" style="margin:0">${G('عدّل الخطة أعلاه ثم اعتمدها من جديد.','عدّلي الخطة أعلاه ثم اعتمديها من جديد.')}</p></section>`;
+ const last=S.ci===NC-1,nx=`<button class="btn" data-a="next">${last?G('انتقل إلى ملفك أنت','انتقلي إلى ملفك أنتِ'):'الملف التالي'}</button>`;
+ if(c.t==='v'){const ok=fb.pick===c.a;
+  return `<section class="fb ${ok?'':'bad'}" id="fb"><p class="stars">${st3(ok?3:0)}</p><h3>${ok?'قرار سليم.':'ليس هذه المرة.'} ${ok?'':'الصحيح: '+c.o[c.a]}</h3><p class="fut">${c.why}</p><div class="rref">${c.rules.map(rb).join('')}</div>${nx}</section>`}
+ const cls=fb.st===3?'':fb.st===2?'mid':'bad';
+ return `<section class="fb ${cls}" id="fb"><p class="stars">${st3(fb.st)}</p><h3>${fb.st===3?'خطة محكمة.':fb.st===2?'خطة جيدة، وفيها ثغرة.':'الخطة صحيحة شكلاً، لكنها تخذل صاحبها.'}${fb.pen?' (خُصمت نجمة للمحاولة المرفوضة)':''}</h3>
+ <ul>${fb.m.map(([g,t])=>`<li class="${g?'g':'x'}">${t}</li>`).join('')}</ul><p class="fut">${fb.fut}</p><div class="rref">${fb.rules.map(rb).join('')}</div>${nx}</section>`}
+
+function futList(m,s,spec){const out=[],sci=s.filter(x=>SUB[x].sci),n=s.length;
+ if(!m)out.push(['e','S',G('اختر','اختاري')+' مستوى الرياضيات.']);
+ if(n!==3)out.push(['e','S',`${G('اختر','اختاري')} 3 مواد بالضبط من المجموعة الثانية (لديك ${n}).`]);
+ if(n&&!sci.length)out.push(['e','5','لا بد من مادة علوم واحدة على الأقل.']);
+ if(m==='B')out.push(['w','3',`الرياضيات الأساسية: ${G('لن تنتقل','لن تنتقلي')} إلى المتقدمة في الثاني عشر إلا بدرجة 80% فأعلى. ${G('تأكد','تأكدي')} أن تخصصك لا يشترط المتقدمة.`]);
+ if(m==='A')out.push(['','4','الرياضيات المتقدمة: يحق لك الانتقال إلى الأساسية في الثاني عشر إن احتجت.']);
+ if(sci.length===1)out.push(['w','6',`${SUB[sci[0]].n} هي مادة العلوم الوحيدة؛ ستستمر معك إلزاماً في الثاني عشر، و${G('لن تضيف','لن تضيفي')} علوماً أخرى.`]);
+ if(sci.length>=2)out.push(['','7',`لديك ${sci.length} من مواد العلوم: يحق لك تغيير مادة واحدة منها فقط في الثاني عشر، ولا ${G('تضيف','تضيفي')} علوماً لم ${G('تدرسها','تدرسيها')}.`]);
+ s.filter(x=>SUB[x].lang).forEach(x=>out.push(['w','1',`${SUB[x].f}: ${G('ستلتزم','ستلتزمين')} بها في الثاني عشر.`]));
+ if(s.includes(9))out.push(['','10','تقنية المعلومات: يحق لك تغييرها في الثاني عشر إن أردت.']);
+ else out.push(['w','11',`لم ${G('تختر','تختاري')} تقنية المعلومات: ${G('لن تتمكن','لن تتمكني')} من دراستها في الثاني عشر.`]);
+ if(!s.includes(1))out.push(['','2','مهارات الإنجليزية في الثاني عشر تحتاج 80% فأعلى في اللغة الإنجليزية بالحادي عشر.']);
+ s.filter(x=>SUB[x].sk).forEach(x=>out.push(['','9',`${SUB[x].n}: يمكن استبدالها في الثاني عشر بمادة أخرى من المجموعة الثانية عدا العلوم.`]));
+ out.push(['','S',`${G('راجع','راجعي')} شروط ${spec.trim()?'تخصص «'+esc(spec.trim())+'»':'التخصص الذي تريده'} في دليل الطالب الصادر عن مركز القبول الموحد (www.heac.gov.om).`]);
+ return out}
+function futHTML(){const M=S.mine;return futList(M.m,M.s,M.spec).map(([k,r,t])=>`<li class="${k}"><small>${r==='S'?'هيكل الخطة':'الضابط '+r}</small>${t}</li>`).join('')}
+const mineOk=()=>{const M=S.mine;return M.m&&M.s.length===3&&sciN(M.s)>0};
+
+function vMine(){const M=S.mine,m=MENT();
+ return `<main><div class="mentor" style="margin-bottom:18px"><div class="ph">${m.a}</div><div class="bub"><p style="margin:0">${G('أنهيت الملفات. بقي ملف واحد هو الأهم: <b>ملفك أنت</b>. ابنِ خطتك، وراقب «فاحص المستقبل» وهو يخبرك كيف ستبدو خياراتك في الصف الثاني عشر.','أنهيتِ الملفات. بقي ملف واحد هو الأهم: <b>ملفك أنتِ</b>. ابني خطتك، وراقبي «فاحص المستقبل» وهو يخبرك كيف ستبدو خياراتك في الصف الثاني عشر.')}</p></div></div>
+ <div class="two"><article class="card"><h3>ملفك</h3>
+ <label for="spec" class="small"><b>${G('التخصص الذي ترغب في دراسته بعد الدبلوم','التخصص الذي ترغبين في دراسته بعد الدبلوم')}</b></label>
+ <input id="spec" class="inp" autocomplete="off" placeholder="مثال: الطب، الهندسة، المحاسبة" value="${esc(M.spec)}">
+ <label class="chk" for="resd"><input type="checkbox" id="resd" ${M.resd?'checked':''}>${G('أنا من الطلبة المقيمين في سلطنة عمان','أنا من الطالبات المقيمات في سلطنة عمان')}</label>
+ ${builder(M,false)}</article>
+ <article class="card"><h3>فاحص المستقبل</h3><p class="mut small" style="margin:0">ما الذي تعنيه خطتك في الصف الثاني عشر:</p><ul class="futl" id="futl">${futHTML()}</ul>
+ ${M.resd?`<p class="fut" style="margin-top:12px;background:var(--soft)"><b>للطلبة المقيمين:</b> ${G('اختر','اختاري')} المواد وفق متطلبات البرامج الدراسية في بلدك أو البلد الذي ${G('ترغب','ترغبين')} في الدراسة فيه؛ فلن يُنظر في طلبات التغيير بعد إتمام دبلوم التعليم العام.</p>`:''}
+ <div class="row" style="margin-top:16px"><button class="btn" data-a="mineok" ${mineOk()?'':'disabled'}>خطتي جاهزة · إلى القياس البعدي</button></div></article></div></main>`}
+
+const cl=x=>String(x||'').replace(/[|\r\n\t"]/g,' ').trim().slice(0,40);
+const bits=k=>Q.map((q,i)=>S.qa[k][i]===q.a?1:0).join('');
+function code(){return ['M11','1','n:'+cl(S.name),'c:'+cl(S.cls),'a:'+bits('pre'),'b:'+bits('post'),'k:'+S.conf.pre+S.conf.post,'m:'+S.mine.m,'s:'+S.mine.s.join('.'),'r:'+S.refl,'x:'+stars(),'p:'+cl(S.mine.spec)].join('|')}
+function fucode(){return ['M11','2','n:'+cl(S.name),'c:'+cl(S.cls),'f:'+bits('fu'),'k:'+S.conf.fu].join('|')}
+function pmsg(){const M=S.mine;return `السلام عليكم ورحمة الله،
+أنهيت اليوم في المدرسة لعبة «مستشار اليوم» عن اختيار مواد الصف الحادي عشر، وهذه مسودة خطتي:
+• التخصص الذي أرغب فيه: ${M.spec.trim()||'لم أحدده بعد'}
+• الرياضيات: ${M.m==='A'?'المتقدمة':'الأساسية'}
+• مواد المجموعة الثانية: ${M.s.map(x=>SUB[x].n).join('، ')}
+أحتاج رأيكم قبل توقيع الاستمارة:
+1. ما الذي ترونه فيّ ويناسب هذا التخصص؟
+2. ما البديل الذي نطمئن له إن لم يتحقق التخصص الأول؟
+3. متى نتصفح دليل القبول الموحد معاً؟ www.heac.gov.om`}
+
+function vResult(){const a=score('pre'),b=score('post'),n=stars(),M=S.mine,sciL=M.s.filter(x=>SUB[x].sci);
+ const cq=[];if(M.m==='B')cq.push(`هل يشترط ${M.spec.trim()?'تخصص «'+esc(M.spec.trim())+'»':'تخصصي'} الرياضيات المتقدمة؟`);
+ if(sciL.length===1)cq.push(`هل تكفي ${SUB[sciL[0]].n} وحدها لتخصصي، علماً أنها ستستمر معي في الثاني عشر؟`);
+ if(!M.spec.trim())cq.push('ما الخطة التي تُبقي أمامي أكثر من تخصص مفتوحاً؟');
+ cq.push('ما البرامج الجامعية التي تقبل خطتي كما هي، وأين أجدها في دليل القبول الموحد؟');
+ return `<main><section class="rhead"><svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 4 L112 22 V70 Q112 112 60 136 Q8 112 8 70 V22Z" fill="#fff"/><path d="M60 16 L100 30 V70 Q100 102 60 122 Q20 102 20 70 V30Z" fill="#ff5a3c"/><path d="M60 44 L67 60 L84 61 L71 72 L75 89 L60 80 L45 89 L49 72 L36 61 L53 60Z" fill="#fff"/></svg>
+ <div><p style="margin:0;color:#ffb7a6;font:500 15px var(--hd)">انتهت المهمة${S.name?' يا '+esc(S.name):''}</p><h1 style="margin:4px 0">${level(n)}</h1><p style="margin:0;color:#e9e3fb">${n} نجمة من ${NC*3} في ملفات الزملاء.</p></div></section>
+ <div class="kp"><div><span>فهم الضوابط</span><b>${a} ← <em>${b}</em> من 8</b><span>قبل اللعبة ← بعدها</span></div>
+ <div><span>الثقة في قرارك</span><b>${S.conf.pre} ← <em>${S.conf.post}</em> من 5</b><span>${CONF()[S.conf.post-1]||''}</span></div>
+ <div><span>الضوابط التي واجهتها</span><b>${S.seen.filter(r=>r!=='S').length} من 11</b><span>${G('افتح','افتحي')} دليل الضوابط لمراجعتها</span></div></div>
+ <div class="grid2"><article class="card"><h3>إجاباتك قبل وبعد</h3><div class="cmp"><div class="h"><span>الضابط</span><span style="text-align:center">قبل</span><span style="text-align:center">بعد</span></div>
+ ${Q.map((q,i)=>{const x=S.qa.pre[i]===q.a,y=S.qa.post[i]===q.a;return `<div><span>${q.l}</span><span class="${x?'y':'n'}">${x?'صح':'خطأ'}</span><span class="${y?'y':'n'}">${y?'صح':'خطأ'}</span></div>`}).join('')}</div></article>
+ <article class="form"><div class="fh">مسودة استمارتي · الصف الحادي عشر</div><div class="fb2">
+ <div class="fl"><span>التخصص المرغوب</span><b>${esc(M.spec.trim())||'لم يُحدَّد بعد'}</b></div>
+ <div class="fl"><span>المجموعة الأولى</span><b>25 حصة</b></div>
+ <div class="fl"><span>الرياضيات</span><b>${M.m==='A'?'المتقدمة':'الأساسية'}</b></div>
+ ${M.s.map((x,i)=>`<div class="fl"><span>اختيار ${i+1} من المجموعة الثانية</span><b>${SUB[x].f}</b></div>`).join('')}
+ <div class="fl"><span>مجموع الحصص</span><b>40</b></div>
+ <p class="note" style="margin:6px 0 0">هذه مسودة للنقاش. الاستمارة الرسمية يوقّعها الطالب وولي الأمر وأخصائي التوجيه المهني، ويعتمدها مدير المدرسة.</p></div></article></div>
+ <div class="grid2"><article class="card"><h3>رسالة الليلة إلى ولي أمرك</h3><p class="mut small">${G('عدّلها كما تشاء، ثم انسخها وأرسلها، وناقشه','عدّليها كما تشائين، ثم انسخيها وأرسليها، وناقشيه')} فيها قبل توقيع الاستمارة.</p>
+ <textarea class="msg" id="pmsg" aria-label="رسالة إلى ولي الأمر">${esc(pmsg())}</textarea><div class="row" style="margin-top:10px"><button class="btn sm" data-a="copy" data-v="pmsg">انسخ الرسالة</button></div></article>
+ <article class="card"><h3>أسئلتك لأخصائي التوجيه</h3><ol class="ql">${cq.map(x=>`<li>${x}</li>`).join('')}</ol></article></div>
+ <article class="card" style="margin-top:16px"><h3>رمز نتيجتك</h3><p class="mut small">${G('انسخ الرمز وأرسله لمعلمك','انسخي الرمز وأرسليه لمعلمتك')} بالطريقة المحددة (نموذج إلكتروني أو منصة الصف). لا يحتوي إلا ما في هذه الصفحة.</p>
+ <textarea class="code" id="code" readonly aria-label="رمز النتيجة">${esc(code())}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" data-a="copy" data-v="code">${G('انسخ الرمز','انسخي الرمز')}</button><button class="btn gh sm" data-a="again">${G('العب','العبي')} من جديد</button></div></article></main>`}
+
+function vFuEnd(){const a=Q.reduce((x,q,i)=>x+(S.qa.fu[i]===q.a?1:0),0);
+ return `<main><div class="qw card"><p class="qn">القياس التتبعي</p><h2>${a} من 8</h2><p class="mut">هذا ما بقي معك من ضوابط اختيار المواد. ${G('راجع','راجعي')} ما ${G('أخطأت','أخطأتِ')} فيه في «دليل الضوابط».</p>
+ <div class="cmp one"><div class="h"><span>الضابط</span><span style="text-align:center">إجابتك</span></div>${Q.map((q,i)=>{const y=S.qa.fu[i]===q.a;return `<div><span>${q.l}</span><span class="${y?'y':'n'}">${y?'صح':'خطأ'}</span></div>`}).join('')}</div>
+ <h3 style="margin-top:18px">رمز القياس التتبعي</h3><p class="mut small">${G('أرسله','أرسليه')} بالطريقة نفسها التي ${G('أرسلت','أرسلتِ')} بها رمزك الأول.</p><textarea class="code" id="code" readonly aria-label="رمز القياس التتبعي">${esc(fucode())}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" data-a="copy" data-v="code">${G('انسخ الرمز','انسخي الرمز')}</button><button class="btn gh sm" data-a="home">الرئيسية</button></div></div></main>`}
+
+/* class mode */
+const VI=CASES.map((c,i)=>c.t==='v'?i:-1).filter(i=>i>=0);
+const LT=['أ','ب','ج','د'];
+const TN={2:'فريقان',3:'3 فرق',4:'4 فرق',5:'5 فرق',6:'6 فرق'};
+function vCset(){const c=S.cm;return `<main><h1 style="font-size:clamp(28px,4vw,40px)">وضع الصف الجماعي</h1>
+ <p class="mut" style="max-width:62em">للصفوف التي لا يتوفر فيها جهاز لكل طالب. اعرض الشاشة على السبورة، وقسّم الصف إلى فرق. في كل ملف من ملفات «آلة الزمن» الثمانية تتشاور الفرق وترفع بطاقة أ أو ب أو ج، فتسجّل اختيار كل فريق ثم تكشف الإجابة ونقاشها.</p>
+ <article class="card"><h3>عدد الفرق</h3><div class="chips">${[2,3,4,5,6].map(n=>`<button class="chip ${c.n===n?'on':''}" data-a="tn" data-v="${n}" aria-pressed="${c.n===n}">${TN[n]}</button>`).join('')}</div>
+ <h3 style="margin-top:16px">أسماء الفرق</h3><div class="tin">${c.names.slice(0,c.n).map((t,i)=>`<input class="inp" id="tn${i}" value="${esc(t)}" aria-label="اسم الفريق ${i+1}" autocomplete="off">`).join('')}</div>
+ <div class="row"><button class="btn" data-a="cstart">ابدأ التحدي</button><button class="btn gh sm" data-a="home">الرئيسية</button></div></article>
+ <p class="note" style="margin-top:12px">للقياس في هذا الوضع: يجيب كل طالب ورقياً عن «أداة القياس» قبل التحدي وبعده (تجدها في لوحة الأثر)، ثم تُدخل الأوراق في لوحة الأثر سطراً لكل ورقة، فتُحسب مع رموز اللعب الفردي.</p></main>`}
+function vCplay(){const c=S.cm,cs=CASES[VI[c.ci]],rev=c.rev;
+ return `<main class="proj"><div class="two"><article class="card per"><div class="hd">${av(cs.g,cs.c,cs.sk)}<div><p class="tag">الجولة ${c.ci+1} من ${VI.length}</p><h2>${cs.nm}</h2></div></div><span class="time">${CLOCK}بعد سنة · الصف الثاني عشر</span><p class="sit">${cs.sit}</p><blockquote>«${cs.ask}»</blockquote></article>
+ <article class="card"><h3>القرار: مسموح أم لا؟</h3><div class="opts">${cs.o.map((o,j)=>`<div class="opt ${rev&&j===cs.a?'ok':''}"><span class="lt">${LT[j]}</span>${o}</div>`).join('')}</div>
+ <div class="teams">${c.names.slice(0,c.n).map((t,i)=>{const p=c.pk[i];return `<div class="team"><span class="nm">${esc(t)}<b>${c.sc[i]}</b></span><span class="ch">${cs.o.map((o,j)=>`<button data-a="tpick" data-v="${i}-${j}" class="${rev?(p===j?(j===cs.a?'ok':'no'):''):(p===j?'on':'')}" ${rev?'disabled':''} aria-label="${esc(t)}: ${LT[j]}" aria-pressed="${p===j}">${LT[j]}</button>`).join('')}</span></div>`}).join('')}</div>
+ ${rev?'':'<div class="row" style="margin-top:14px"><button class="btn" data-a="trev">اكشف الإجابة</button></div>'}</article></div>
+ ${rev?`<section class="fb" id="fb"><h3>الإجابة الصحيحة: ${LT[cs.a]}) ${cs.o[cs.a]}</h3><p class="fut">${cs.why}</p><div class="rref">${cs.rules.map(rb).join('')}</div><button class="btn" data-a="tnext">${c.ci<VI.length-1?'الجولة التالية':'النتيجة النهائية'}</button></section>`:''}</main>`}
+function vCend(){const c=S.cm,rows=c.names.slice(0,c.n).map((t,i)=>({t,s:c.sc[i]})).sort((a,b)=>b.s-a.s),mx=Math.max(1,rows[0].s),w=rows.filter(r=>r.s===rows[0].s);
+ const nr=new Set(VI.flatMap(i=>CASES[i].rules)).size;
+ return `<main class="proj"><h1>${rows[0].s===0?'انتهى التحدي':w.length>1?'تعادل في الصدارة: '+w.map(r=>esc(r.t)).join(' و'):'الفريق الفائز: '+esc(rows[0].t)}</h1><p class="mut">${VI.length} جولات ناقش فيها الصف ${nr} من ضوابط اختيار المواد.</p>
+ <article class="card"><div class="board">${rows.map(r=>`<div><span>${esc(r.t)}</span><i style="width:${Math.max(2,r.s/mx*100)}%"></i><b>${r.s}</b></div>`).join('')}</div></article>
+ <article class="card" style="margin-top:16px"><h3>خطوة كل طالب بعد التحدي</h3><p style="margin:0">يفتح الرابط على جهازه في البيت، ويبني «ملفه»، ويرسل رمز نتيجته، ويحمل الرسالة الجاهزة إلى ولي أمره.</p></article>
+ <div class="row" style="margin-top:16px"><button class="btn" data-a="cset">تحدٍّ جديد</button><button class="btn gh sm" data-a="home">الرئيسية</button></div></main>`}
+
+/* teacher */
+const DIG=t=>String(t).replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776);
+const PBITS=a=>[...a].map((ch,j)=>{const x='1234'.indexOf(ch)>=0?'1234'.indexOf(ch):'\u0623\u0628\u062c\u062f'.indexOf(ch);return x===Q[j].a?'1':'0'}).join('');
+const PAP=/^(?:\u0648\u0631\u0642\u0629\s+)?(\d{1,4})\s+(\S+)\s+([1-4\u0623\u0628\u062c\u062f]{8})\s+([1-5])(?:\s+([1-4\u0623\u0628\u062c\u062f]{8})\s+([1-5])(?:\s+([1-3]))?)?$/;
+function paper(line){const m=DIG(line).trim().replace(/\s+/g,' ').match(PAP);if(!m)return null;
+ const base={n:'\u0648\u0631\u0642\u0629 '+m[1],c:m[2],pp:1};
+ if(!m[5])return{key:'F|'+m[1]+'|'+m[2],fu:true,o:Object.assign(base,{f:PBITS(m[3]),k:m[4]})};
+ return{key:'P|'+m[1]+'|'+m[2],o:Object.assign(base,{a:PBITS(m[3]),b:PBITS(m[5]),k:m[4]+m[6],r:m[7]?['c','f','n'][+m[7]-1]:'',m:'',s:'',x:'',p:'',sl:[]})}}
+function parse(t){const seen=new Set(),d=[],f=[];for(const line of String(t).split(/\r?\n/)){const i=line.indexOf('M11|');
+ if(i<0){const P=paper(line.split(/[\t"]/).join(' '));if(P&&!seen.has(P.key)){seen.add(P.key);(P.fu?f:d).push(P.o)}continue}
+ const raw=line.slice(i).split(/[\t"]/)[0].trim();if(seen.has(raw))continue;seen.add(raw);
+ const parts=raw.split('|'),o={};for(const p of parts.slice(2)){const k=p.indexOf(':');if(k>0)o[p.slice(0,k)]=p.slice(k+1)}
+ if(parts[1]==='2'){if(/^[01]{8}$/.test(o.f||'')){o.k=/^[1-5]$/.test(o.k||'')?o.k:'0';f.push(o)}continue}
+ if(!/^[01]{8}$/.test(o.a||'')||!/^[01]{8}$/.test(o.b||''))continue;o.k=/^[1-5]{2}$/.test(o.k||'')?o.k:'00';o.sl=(o.s||'').split('.').map(Number).filter(x=>x>=1&&x<=14);d.push(o)}return{d,f}}
+function demo(){let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;const pa=[.72,.38,.3,.5,.24,.46,.4,.32],pb=[.97,.95,.86,.92,.84,.93,.9,.81];
+ const sp=['الطب','الهندسة','إدارة الأعمال','تقنية المعلومات','التربية','القانون','التمريض','الإعلام','المحاسبة',''];const L=[];
+ for(let i=0;i<34;i++){const lo=r()<.14,a=pa.map(p=>r()<p?1:0).join(''),b=pb.map(p=>r()<(lo?p-.45:p)?1:0).join('');const c1=1+Math.floor(r()*3),c2=Math.min(5,c1+1+Math.floor(r()*3));
+  const s=new Set([5+Math.floor(r()*4)]);const oth=[1,9,9,10,11,12,13,14,2,1,10,11];while(s.size<3){s.add(r()<.42?5+Math.floor(r()*4):oth[Math.floor(r()*oth.length)])}
+  L.push(['M11','1','n:طالب تجريبي '+(i+1),'c:10/'+(1+i%3),'a:'+a,'b:'+b,'k:'+c1+c2,'m:'+(r()<.56?'A':'B'),'s:'+[...s].join('.'),'r:'+['c','f','f','n','c','f','f'][Math.floor(r()*7)],'x:'+(14+Math.floor(r()*20)),'p:'+sp[Math.floor(r()*sp.length)]].join('|'))}
+ for(let i=0;i<29;i++){const f=pb.map(p=>r()<p-.09?1:0).join('');L.push(['M11','2','n:طالب تجريبي '+(i+1),'c:10/'+(1+i%3),'f:'+f,'k:'+(3+Math.floor(r()*3))].join('|'))}
+ return L.join('\n')}
+const cnt1=s=>[...s].filter(x=>x==='1').length,mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=x=>Math.round(x*100),f1=x=>(Math.round(x*10)/10).toLocaleString('ar-OM-u-nu-latn');
+function stats({d,f}){const N=d.length,pre=mean(d.map(o=>cnt1(o.a)))/8,post=mean(d.map(o=>cnt1(o.b)))/8;
+ const items=Q.map((q,j)=>({l:q.l,a:mean(d.map(o=>+o.a[j])),b:mean(d.map(o=>+o.b[j])),f:mean(f.map(o=>+o.f[j]))}));
+ const kd=d.filter(o=>o.k!=='00');const c1=mean(kd.map(o=>+o.k[0])),c2=mean(kd.map(o=>+o.k[1]));
+ const rf={c:0,f:0,n:0};d.forEach(o=>{if(rf[o.r]!==undefined)rf[o.r]++});rf.N=rf.c+rf.f+rf.n||1;
+ const sub=Array(15).fill(0);d.forEach(o=>o.sl.forEach(x=>sub[x]++));
+ const math={A:d.filter(o=>o.m==='A').length,B:d.filter(o=>o.m==='B').length};
+ const sp={};d.forEach(o=>{const k=(o.p||'').trim();if(k)sp[k]=(sp[k]||0)+1});
+ const fu={N:f.length,m:mean(f.map(o=>cnt1(o.f)))/8};
+ return{N,pp:d.filter(o=>o.pp).length,pre,post,imp:d.filter(o=>cnt1(o.b)>cnt1(o.a)).length/N,items,c1,c2,rf,sub,math,fu,sp:Object.entries(sp).sort((a,b)=>b[1]-a[1]).slice(0,6),weak:[...items].sort((a,b)=>a.a-b.a).slice(0,2)}}
+function evText(t){let s=`طُبّقت لعبة «مستشار اليوم» على ${t.N} من طلبة الصف العاشر. ارتفع متوسط فهم ضوابط اختيار المواد الدراسية من ${pct(t.pre)}% في القياس القبلي إلى ${pct(t.post)}% في القياس البعدي (بفارق ${pct(t.post)-pct(t.pre)} نقطة مئوية)، وتحسّن أداء ${pct(t.imp)}% من المشاركين. وارتفع متوسط الثقة في اتخاذ قرار اختيار المواد من ${f1(t.c1)} إلى ${f1(t.c2)} من 5. وأفاد ${pct(t.rf.c/t.rf.N)}% بأن اللعبة غيّرت جزءاً من خطتهم، و${pct(t.rf.f/t.rf.N)}% بأنها ثبّتت قرارهم.`;
+ if(t.pp)s+=` وشارك ${t.pp} منهم عبر وضع الصف الجماعي بأوراق القياس.`;
+ if(t.fu.N)s+=` وفي القياس التتبعي اللاحق (ن = ${t.fu.N}) بلغ متوسط الفهم ${pct(t.fu.m)}%، ${t.fu.m>=t.post-.1?'ما يشير إلى ثبات التعلم بعد انتهاء اللعب':'ما يشير إلى حاجة بعض الضوابط إلى تعزيز'}.`;
+ return s+` وكانت أكثر الضوابط التباساً قبل التطبيق: «${t.weak.map(w=>w.l).join('» و«')}».`}
+function csv(d){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const h=['الاسم','الشعبة','القبلي من 8','البعدي من 8','الثقة قبل','الثقة بعد','الرياضيات','مواد المجموعة الثانية','التخصص المرغوب','أثر اللعبة','النجوم'];
+ const rf={c:'غيّرت جزءاً من خطتي',f:'ثبّتت قراري',n:'لم تؤثر'};
+ return [h,...d.map(o=>[o.n,o.c,cnt1(o.a),cnt1(o.b),o.k[0],o.k[1],o.m==='A'?'المتقدمة':o.m==='B'?'الأساسية':'',o.sl.map(x=>SUB[x].n).join('، '),o.p,rf[o.r]||'',o.x])].map(r=>r.map(q).join(',')).join('\n')}
+function instr(){const L='أبجد';return 'أداة القياس (القبلي والبعدي والتتبعي) · لعبة «مستشار اليوم»\nتُطبَّق الأسئلة نفسها في القياسات الثلاثة.\n\n'+Q.map((q,i)=>`${i+1}. ${q.q}\n${q.o.map((o,j)=>`   ${L[j]}) ${o}`).join('\n')}\n   الإجابة الصحيحة: ${L[q.a]} · المحور: ${q.l}`).join('\n\n')+'\n\n9. إلى أي درجة تشعر أنك قادر على اختيار مواد الحادي عشر بثقة؟ (من 1: تائه تماماً، إلى 5: واثق جداً)\n\n10. (بعدي فقط) ماذا فعلت هذه اللعبة بقرارك؟ غيّرت جزءاً من خطتي / ثبّتت قراري / لم تؤثر'}
+
+function vTeacher(){const P=parse(S.tcodes),d=P.d,t=d.length?stats(P):null;
+ const ptool=`<details class="tool card"><summary>إدخال أوراق وضع الصف الجماعي</summary><p class="mut small">سطر لكل ورقة في المربع نفسه، والأجزاء مفصولة بمسافة: رقم الورقة، الشعبة، إجابات القبلي الثماني، الثقة قبل، إجابات البعدي الثماني، الثقة بعد، أثر اللعبة (1 غيّرت جزءاً من خطتي، 2 ثبّتت قراري، 3 لم تؤثر). الإجابة رقم الخيار: أ=1، ب=2، ج=3، د=4، أو الحرف نفسه.</p><p class="mut small" style="direction:ltr;text-align:left;font-family:monospace">7 10/3 12212221 2 22122211 4 1</p><p class="mut small">ورقة القياس التتبعي: رقم الورقة، الشعبة، الإجابات الثماني، الثقة. مثال: <span style="direction:ltr;unicode-bidi:isolate;font-family:monospace">7 10/3 22122211 4</span></p></details>`;
+ const tool=`<details class="tool card"><summary>أداة القياس كاملة مع مفتاح الإجابة</summary><p class="mut small">للنسخة الورقية أو لنماذج Google وMicrosoft، ولإرفاقها في ملف التوثيق.</p><textarea class="msg" id="instr" readonly aria-label="أداة القياس">${esc(instr())}</textarea><div class="row" style="margin-top:10px"><button class="btn sm" data-a="copy" data-v="instr">انسخ الأداة</button></div></details>`;
+ let out=`<main class="tw"><h1 style="font-size:clamp(28px,4vw,40px)">لوحة الأثر</h1><p class="mut" style="max-width:62em">الصق رموز الطلبة هنا: رمزاً في كل سطر، أو عموداً كاملاً من جدول الردود. رموز القياس التتبعي تُلصق في المكان نفسه. تُحسب النتائج في متصفحك فقط، ولا تُرسل إلى أي جهة.</p>
+ <textarea id="codes" aria-label="رموز الطلبة" placeholder="M11|1|n:…">${esc(S.tcodes)}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-a="demo">جرّب ببيانات تجريبية</button><button class="btn gh sm" data-a="clear">امسح</button><button class="btn gh sm" data-a="home">الرئيسية</button></div>
+ ${S.demo&&d.length?'<p class="demo">البيانات المعروضة تجريبية للعرض فقط. امسحها والصق رموز طلابك الفعلية.</p>':''}`;
+ if(!t)return out+`<div class="empty"><div><b>1</b><h3>الطالب ينهي اللعبة</h3><p class="mut small">في شاشة النتيجة يظهر «رمز نتيجتك» وزر لنسخه.</p></div><div><b>2</b><h3>يرسل الرمز</h3><p class="mut small">عبر نموذج إلكتروني بسؤال واحد (Google Forms أو Microsoft Forms) أو منصة الصف.</p></div><div><b>3</b><h3>تلصق الردود هنا</h3><p class="mut small">انسخ عمود الردود والصقه أعلاه، فتظهر لوحة الأثر وفقرة جاهزة لملف التوثيق.</p></div></div>
+ <p class="note" style="margin-top:12px">القياس التتبعي: بعد أسبوعين يفتح الطلبة الرابط ويختارون «القياس التتبعي» من الصفحة الرئيسية، ثم يرسلون الرمز الجديد إلى النموذج نفسه.</p>${ptool}${tool}</main>`;
+ const mx=Math.max(1,...t.sub.slice(1));
+ out+=`<div class="kp"><div><span>المشاركون</span><b>${t.N}</b><span>رموز صالحة بعد حذف المكرر</span></div>
+ <div><span>فهم الضوابط</span><b>${pct(t.pre)}% ← <em>${pct(t.post)}%</em></b><span>قبل ← بعد · تحسّن ${pct(t.imp)}% من الطلبة</span></div>
+ ${t.fu.N?`<div><span>القياس التتبعي</span><b><em>${pct(t.fu.m)}%</em></b><span>${t.fu.N} رمزاً بعد مدة من اللعب</span></div>`:''}
+ <div><span>الثقة في القرار</span><b>${f1(t.c1)} ← <em>${f1(t.c2)}</em></b><span>متوسط من 5</span></div></div>
+ <article class="card"><h3>فقرة جاهزة لملف التوثيق</h3><p class="ev" id="evt">${esc(evText(t))}</p><div class="row"><button class="btn sm" data-a="copy" data-v="evt">انسخ الفقرة</button><button class="btn gh sm" data-a="copy" data-v="csv">انسخ الجدول CSV</button></div><textarea id="csv" hidden>${esc(csv(d))}</textarea></article>
+ <div class="grid2"><article class="card"><h3>أين تحرّك الفهم؟</h3><div class="bars">${t.items.map(it=>`<div class="bar"><div class="l"><span>${it.l}</span><b>+${Math.max(0,pct(it.b)-pct(it.a))}</b></div><div class="t a"><i style="width:${pct(it.a)}%"></i><span>قبل ${pct(it.a)}%</span></div><div class="t b"><i style="width:${pct(it.b)}%"></i><span>بعد ${pct(it.b)}%</span></div>${t.fu.N?`<div class="t c"><i style="width:${pct(it.f)}%"></i><span>تتبعي ${pct(it.f)}%</span></div>`:''}</div>`).join('')}</div></article>
+ <div style="display:grid;gap:16px;align-content:start"><article class="card"><h3>الطلب المتوقع على مواد المجموعة الثانية</h3><p class="note" style="margin:0">مؤشر للإدارة المدرسية في التخطيط للشعب والجداول.</p><div class="dmd">${SUB.slice(1).map((s,i)=>({s,v:t.sub[i+1]})).sort((a,b)=>b.v-a.v).filter(x=>x.v).map(x=>`<div><span>${x.s.n}</span><i class="${x.s.sci?'s':''}" style="width:${x.v/mx*100}%"></i><b>${x.v}</b></div>`).join('')}</div></article>
+ <article class="card"><h3>الرياضيات وأثر اللعبة</h3><div class="dmd"><div><span>المتقدمة</span><i style="width:${t.math.A/t.N*100}%"></i><b>${t.math.A}</b></div><div><span>الأساسية</span><i style="width:${t.math.B/t.N*100}%"></i><b>${t.math.B}</b></div>
+ <div><span>غيّرت جزءاً من خطتي</span><i class="s" style="width:${t.rf.c/t.N*100}%"></i><b>${t.rf.c}</b></div><div><span>ثبّتت قراري</span><i class="s" style="width:${t.rf.f/t.N*100}%"></i><b>${t.rf.f}</b></div><div><span>لم تؤثر</span><i class="s" style="width:${t.rf.n/t.N*100}%"></i><b>${t.rf.n}</b></div></div></article>
+ ${t.sp.length?`<article class="card"><h3>التخصصات الأكثر رغبة</h3><div class="dmd">${t.sp.map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${v/t.sp[0][1]*100}%"></i><b>${v}</b></div>`).join('')}</div></article>`:''}</div></div>${ptool}${tool}</main>`;
+ return out}
+
+function vBook(){const f=S.bf;return `<div class="ov" data-a="bookx"><aside class="book" role="dialog" aria-modal="true" aria-label="دليل الضوابط"><div class="bh"><h2 style="margin:0">دليل الضوابط</h2><button class="btn gh sm" data-a="bookc">إغلاق</button></div>
+ <p class="mut small">الضوابط العامة لاختيار المواد الدراسية كما وردت في استمارة خيارات الطلبة. المميّز بـ«تمت مواجهته» ظهر في الملفات.</p>
+ <ul class="rl">${RK.map(k=>`<li class="${f===k?'f':''}" id="r-${k}"><h3>${k==='S'?'هيكل الخطة':k+'. '+RULES[k][0]}<span class="${S.seen.includes(k)?'s':''}">${S.seen.includes(k)?'تمت مواجهته':'لم يظهر بعد'}</span></h3><p style="margin:0">${RULES[k][1]}</p></li>`).join('')}</ul></aside></div>`}
+
+let lastKey='';
+function render(){rTop();
+ const V={home:vHome,pre:vQuiz,post:vQuiz,fu:vQuiz,fuend:vFuEnd,brief:vBrief,case:vCase,mine:vMine,result:vResult,teacher:vTeacher,cset:vCset,cplay:vCplay,cend:vCend}[S.scr]||vHome;
+ app.innerHTML=V();ovl.innerHTML=S.book?vBook():'';
+ {const vs=document.getElementById('vids');if(vs){const hm=S.scr==='home'||!S.scr;vs.hidden=!hm;if(!hm)vs.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})}}
+ const key=S.scr+'|'+S.ci+'|'+S.qi+'|'+S.cm.ci;if(key!==lastKey){lastKey=key;try{window.scrollTo(0,0)}catch(e){}}
+ if(S.book&&S.bf){const el=document.getElementById('r-'+S.bf);el&&el.scrollIntoView({block:'center'})}}
+
+function seen(rs){rs.forEach(r=>{if(!S.seen.includes(r))S.seen.push(r)})}
+function toggle(p,k){const i=p.s.indexOf(k);S.warn='';if(i>=0)p.s.splice(i,1);else if(p.s.length>=3)S.warn=G('ثلاث مواد فقط. أزل مادة أولاً لتضيف غيرها.','ثلاث مواد فقط. أزيلي مادة أولاً لتضيفي غيرها.');else p.s.push(k)}
+
+function submit(){const c=CASES[S.ci],p=S.pick,n=p.s.length,sci=sciN(p.s),errs=[];
+ if(!p.m)errs.push(['S','لم يُحدَّد مستوى الرياضيات: الأساسية أو المتقدمة.']);
+ if(n!==3)errs.push(['S',`المجموعة الثانية تتطلب 3 مواد بالضبط، والخطة فيها ${n}.`]);
+ if(n&&!sci)errs.push(['5','لا توجد مادة علوم في الخطة. الضابط 5 يُلزم بمادة علوم واحدة على الأقل (الأحياء أو الفيزياء أو الكيمياء أو العلوم البيئية)، مهما كانت الميول.']);
+ if(errs.length){S.tries++;S.fb={fin:false,errs};seen(errs.map(e=>e[0]));return}
+ const r=c.ev(p,sci),pen=S.tries>0&&r.st>1;r.st=Math.max(1,r.st-(pen?1:0));r.pen=pen;r.fin=true;S.fb=r;S.res[S.ci]={st:r.st};seen(r.rules)}
+
+async function copy(id,btn){const el=document.getElementById(id);if(!el)return;const txt=el.tagName==='TEXTAREA'?el.value:el.textContent;const old=btn.textContent;
+ try{await navigator.clipboard.writeText(txt);btn.textContent='تم النسخ'}catch(e){if(el.tagName==='TEXTAREA'){el.hidden=false;el.focus();el.select()}btn.textContent='حدّد النص وانسخه يدوياً'}
+ setTimeout(()=>{btn.textContent=old},1800)}
+const toFb=()=>setTimeout(()=>{const f=$('#fb');f&&f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},30);
+const keep=()=>({name:S.name,cls:S.cls,gen:S.gen,tcodes:S.tcodes,demo:S.demo,cm:S.cm});
+
+function act(a,v,b){
+ switch(a){
+ case 'home':if(GAME.includes(S.scr))S._last=S.scr;S.scr='home';S.book=false;break;
+ case 'gen':S.gen=v;break;
+ case 'start':S=Object.assign(blank(),keep());S.scr='pre';break;
+ case 'resume':S.scr=S._last||'pre';break;
+ case 'teacher':if(GAME.includes(S.scr))S._last=S.scr;S.scr='teacher';break;
+ case 'fu':S.scr='fu';S.qi=0;S.qa.fu=[];S.conf.fu=0;break;
+ case 'ans':S.qa[S.scr][S.qi]=+v;S.qi++;break;
+ case 'qback':S.qi=Math.max(0,S.qi-1);break;
+ case 'conf':{const ph=S.scr;S.conf[ph]=+v;if(ph==='pre')S.scr='brief';else if(ph==='fu')S.scr='fuend';else S.qi=Q.length+1;break}
+ case 'refl':S.refl=v;S.scr='result';break;
+ case 'go':S.scr='case';S.ci=0;S.pick={m:'',s:[]};S.fb=null;S.tries=0;S.warn='';break;
+ case 'math':if(S.scr==='mine')S.mine.m=v;else{S.pick.m=v;if(S.fb&&!S.fb.fin)S.fb=null}break;
+ case 'sub':if(S.scr==='mine')toggle(S.mine,+v);else{toggle(S.pick,+v);if(S.fb&&!S.fb.fin)S.fb=null}break;
+ case 'submit':submit();save();render();toFb();return;
+ case 'verd':{const c=CASES[S.ci],ok=+v===c.a;S.fb={fin:true,pick:+v};S.res[S.ci]={st:ok?3:0};seen(c.rules);save();render();toFb();return}
+ case 'next':if(S.ci<NC-1){S.ci++;S.pick={m:'',s:[]};S.fb=null;S.tries=0;S.warn=''}else{S.scr='mine';S.warn=''}break;
+ case 'mineok':if(!mineOk())return;S.scr='post';S.qi=0;S.warn='';break;
+ case 'cset':S.scr='cset';break;
+ case 'tn':S.cm.n=+v;break;
+ case 'cstart':Object.assign(S.cm,{sc:[0,0,0,0,0,0],ci:0,pk:{},rev:false});S.scr='cplay';break;
+ case 'tpick':{if(S.cm.rev)return;const [t,o]=v.split('-').map(Number);if(S.cm.pk[t]===o)delete S.cm.pk[t];else S.cm.pk[t]=o;break}
+ case 'trev':{const c=S.cm,cs=CASES[VI[c.ci]];if(!c.rev){c.rev=true;for(let i=0;i<c.n;i++)if(c.pk[i]===cs.a)c.sc[i]++;seen(cs.rules)}save();render();toFb();return}
+ case 'tnext':if(S.cm.ci<VI.length-1){S.cm.ci++;S.cm.pk={};S.cm.rev=false}else S.scr='cend';break;
+ case 'book':S.book=!S.book;S.bf='';break;
+ case 'bookc':case 'bookx':S.book=false;break;
+ case 'rule':S.book=true;S.bf=v;break;
+ case 'copy':copy(v,b);return;
+ case 'again':S=Object.assign(blank(),keep());break;
+ case 'demo':S.tcodes=demo();S.demo=true;break;
+ case 'clear':S.tcodes='';S.demo=false;break;
+ default:return}
+ save();render()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+ if(b.dataset.a==='bookx'&&e.target!==b)return;act(b.dataset.a,b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.book){S.book=false;save();render()}});
+let tt;
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='nm')S.name=t.value;else if(t.id==='cl')S.cls=t.value;
+ else if(/^tn\d$/.test(t.id))S.cm.names[+t.id.slice(2)]=t.value;
+ else if(t.id==='spec'){S.mine.spec=t.value;const l=$('#futl');if(l)l.innerHTML=futHTML()}
+ else if(t.id==='resd'){S.mine.resd=t.checked;save();render();return}
+ else if(t.id==='codes'){S.tcodes=t.value;S.demo=false;clearTimeout(tt);tt=setTimeout(()=>{save();render();const c=$('#codes');if(c){c.focus();c.setSelectionRange(c.value.length,c.value.length)}},700)}
+ save()});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+function boot(d){let s=null;if(d&&d.v===1)s=d;else{try{s=JSON.parse(localStorage.getItem('m11')||'null')}catch(e){}}
+ if(s&&s.v===1){const B=blank();S=Object.assign(B,s);S.qa=Object.assign({pre:[],post:[],fu:[]},s.qa||{});S.conf=Object.assign({pre:0,post:0,fu:0},s.conf||{});S.cm=Object.assign(blank().cm,s.cm||{});S.book=false}render()}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
